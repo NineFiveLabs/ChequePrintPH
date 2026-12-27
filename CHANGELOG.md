@@ -38,7 +38,7 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 
 ## V1.7.6 / V2.7.6
 
-- Improved the generic layout and Pro font sizing. / 调整通用日期、收款人和英文金额位置，Pro 自动匹配字高。
+- Improved field alignment and Pro font sizing. / 调整日期、收款人和英文金额位置，Pro 自动匹配字高。
 
 ## V1.7.5 / V2.7.5
 
@@ -54,8 +54,8 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 
 ## V1.7.1 / V2.7.1
 
-- Applied measured cheque sizes and print corrections for six banks. / 六家银行使用实测票面尺寸及试打修正。
+- Updated cheque dimensions and alignment based on print tests. / 根据实测结果更新票面尺寸和打印位置。
 
 ## V1.7.0 / V2.7.0
 
-- Updated the generic layout and alignment of numeric amounts. / 更新通用版式和数字金额对齐。
+- Updated cheque layout and numeric amount alignment. / 更新票面布局和数字金额对齐。

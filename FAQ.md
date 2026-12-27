@@ -8,9 +8,9 @@ Standard is free to download and works without an account. Both editions print o
 
 ### Which banks are supported? / 支持哪些银行？
 
-All Philippine banks. AUB, BDO, EastWest, PNB, PSBank and Security Bank have individual layouts. Other banks use the generic layout. Verify your cheque format before printing.
+All Philippine banks. Verify your cheque format before printing.
 
-支持全菲银行。AUB、BDO、EastWest、PNB、PSBank 和 Security Bank 采用各自的版式，其余银行使用通用版式。请先核对自己的票面。
+支持全菲银行。请先核对自己的票面。
 
 ### How do I check alignment? / 如何校准？
 

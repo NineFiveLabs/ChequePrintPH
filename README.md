@@ -113,7 +113,7 @@ a4f39e3dfcb3b5bf9a533dc9b32f915cc1d5d07fd1dbf728271e35e2fff3643d
 
 | Features / 功能 | Standard 标准版 | Pro 专业版 |
 |---|:---:|:---:|
-| Bank-specific and generic layouts / 银行专用版式与通用版式 | ✅ | ✅ |
+| All Philippine banks / 支持全菲银行 | ✅ | ✅ |
 | Cheque printing / 支票套打 | ✅ | ✅ |
 | Print preview / 打印预览 | ✅ | ✅ |
 | Alignment calibration / 打印位置校准 | ✅ | ✅ |
@@ -136,9 +136,9 @@ a4f39e3dfcb3b5bf9a533dc9b32f915cc1d5d07fd1dbf728271e35e2fff3643d
 
 ## 🏦 All Philippine banks ｜ 支持全菲银行
 
-AUB, BDO, EastWest, PNB, PSBank and Security Bank each have a calibrated layout. Other banks use the generic layout. Check alignment again when you change the cheque format or printer.
+Select your bank and preview the cheque before printing. Check alignment again when you change the cheque format or printer.
 
-AUB、BDO、EastWest、PNB、PSBank 和 Security Bank 各有独立校准版式，其他银行使用通用版式。更换支票样式或打印机后，请重新核对打印位置。
+选择银行后，可在打印前预览支票。更换支票样式或打印机后，请重新核对打印位置。
 
 <br>
 
