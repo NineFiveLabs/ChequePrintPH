@@ -9,3 +9,18 @@ for (const [cwd, file] of [['.', 'README.md'], ['site', 'index.html'], ['site', 
   assert.deepEqual(links(output), links(original), 'Release sync changed screenshot links in ' + file);
 }
 console.log('Screenshot links and cache keys preserved.');
+
+// Release sync may refresh version data, but must preserve the bilingual README layout.
+const layout = text => text
+  .replace(/\b[a-f0-9]{64}\b/gi, '{sha256}')
+  .replace(/\b\d+(?:\.\d+)? KiB/g, '{size}')
+  .replace(/([vV])\d+\.\d+\.\d+/g, '$1{version}');
+assert.equal(layout(readFileSync('README.md','utf8')),
+  layout(execFileSync('git',['show','HEAD:README.md'],{encoding:'utf8'})),
+  'Release sync changed the README layout');
+console.log('Bilingual README layout preserved.');
+const readme=readFileSync('README.md','utf8');
+for(const [edition,repo] of [['standard','NinefiveLabs/ChequePrintPH'],['pro','NinefiveLabsPro/ChequePrintPH-Pro']]){
+  const version=readme.split('releases/tag/'+edition+'-v')[1]?.match(/^\d+\.\d+\.\d+/)?.[0];
+  assert(version && readme.includes('https://github.com/'+repo+'/releases/download/'+edition+'-v'+version+'/SHA256.V'+version+'.txt'), 'Check '+edition+' checksum link');
+}

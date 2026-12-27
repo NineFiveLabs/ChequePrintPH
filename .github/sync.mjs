@@ -56,7 +56,11 @@ export function prepare(list,fetchAsset=download){
   return {...standard,...pro};
 }
 export function render(input,{std,pro,size,hash,proHash}){
-  let out=input.replace(/(standard-v|ChequePrintPH-Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":")\d+\.\d+\.\d+/g,(_,prefix)=>prefix+std)
+  let out=input.replace(/(standard-v|ChequePrintPH-Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":")\d+\.\d+\.\d+/g,(_,prefix,index,source)=>{
+      // The private Pro checksum uses the same file naming convention as Standard.
+      const privateChecksum=prefix==='SHA256.V' && /\/pro-v\d+\.\d+\.\d+\/$/.test(source.slice(0,index));
+      return prefix+(privateChecksum?pro:std);
+    })
     .replace(/(pro-v|Pro V|ChequePrintPH-Pro-Setup-V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+pro)
     .replace(/((?:Standard|Pro)[^\n<>]{0,20}(?:<em>|[|] |\x60)V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+(prefix.startsWith('Pro')?pro:std))
     .replace(/\b\d+(?:\.\d+)? KiB/g,size);
