@@ -104,13 +104,13 @@ f58b21c30e14ea12e04dc45531e57a85b4b1fe79f1a2e8826b246d064929934b
 
 **English ｜ 英文界面**
 
-![ChequePrintPH in English](screenshots/en.png)
+![ChequePrintPH in English](https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/screenshots/en.png?v=409e540af5b6)
 
 <br>
 
 **简体中文 ｜ Chinese interface**
 
-![支票套打简体中文界面](screenshots/zh-CN.png)
+![支票套打简体中文界面](https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/screenshots/zh-CN.png?v=213ada844b9c)
 
 <br>
 

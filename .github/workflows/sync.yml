@@ -47,6 +47,10 @@ jobs:
           node .github/latest.test.mjs
           node .github/retain.test.mjs
           node .github/retain.mjs stage "$RUNNER_TEMP/releases.json"
+          # Screenshots are managed separately from software releases.
+          git diff --exit-code HEAD -- screenshots/en.png screenshots/zh-CN.png
+          git -C site diff --exit-code HEAD -- en-preview.png zh-CN-preview.png
+          node .github/check-screenshots.mjs
       - name: Publish documentation and request a Pages build
         if: steps.pending.outputs.skip != 'true'
         env:
