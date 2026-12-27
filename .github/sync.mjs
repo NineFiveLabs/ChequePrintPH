@@ -81,6 +81,10 @@ export function render(input,{std,pro,size,hash,proHash}){
   assert(out.includes('standard-v'+std+'/SHA256.V'+std+'.txt'));
   assert(out.includes('tag/pro-v'+pro) && out.includes('tag/standard-v'+std));
   assert(out.includes(hash) && out.includes(size));
+  // Only the private checksum may have a direct Pro asset link.
+  const checksumLink='https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v'+pro+'/SHA256.V'+pro+'.txt';
+  if(input.includes('<a name="pro-checksum"></a>'))assert(out.includes(']('+checksumLink+')'));
+  assert(!out.replace(']('+checksumLink+')','').includes('/download/pro-'),'Unexpected direct Pro asset link');
   return out;
 }
 export function ensureStandardLatest(releases, verifiedVersion, api) {
