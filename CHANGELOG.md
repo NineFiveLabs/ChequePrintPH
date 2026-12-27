@@ -4,6 +4,58 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 
 仅提供已验证的最新版安装包。以下保留历史更新记录。
 
+<!-- release standard-v1.8.0 -->
+## Standard V1.8.0
+
+ChequePrintPH Standard V1.8.0
+
+Standard is free to use. Print cheques from all Philippine banks, preview the fields and fine-tune alignment. Print offline in English or Simplified Chinese.
+
+ChequePrintPH 标准版 V1.8.0 正式发布。免费使用，支持全菲银行、中英文界面、离线打印和打印位置校准。
+
+## What's new
+
+- Hover over a saved payee in the dropdown and click the star to pin or unpin the name.
+- Long payee names leave space for the star.
+- Simplified File and Settings. Settings export and import are now available in Pro only. You can still import and export payees.
+- Simplified the cheque preview and About window, and clarified prompts in both languages.
+
+## 更新日志
+
+- 在收款人下拉列表中，将鼠标移到已保存的姓名上，点击星标即可置顶或取消置顶。
+- 长收款人名称会为星标留出空间。
+- 精简文件和设置菜单，移除设置导出和导入功能。仍可导入和导出收款人名单。
+- 简化套打预览和关于窗口的信息展示，优化中英文界面及操作提示。
+
+<!-- release pro-v2.8.0 -->
+## Pro V2.8.0
+
+ChequePrintPH Pro V2.8.0
+
+Pro includes all Standard features, custom fonts, individual field sizes and settings backup and restore. Each license permanently activates one device. You can activate and print offline.
+
+ChequePrintPH 专业版 V2.8.0 正式发布。包含标准版全部功能，支持自定义字体、独立调整字段字号、设置备份与恢复。一码一机，永久授权，可离线激活和打印。
+
+Upgrading from an earlier version? Download access and activation are separate. Obtain a license for your device before upgrading. Keep the activation code or license file for reinstallation.
+
+从旧版升级前，请先取得本机授权。GitHub 下载权限与软件激活分开管理。请妥善保存激活码或授权文件，供重装时使用。
+
+## What's new
+
+- Activate Pro offline with an activation code or a license file. Each license is valid for one device with no expiry.
+- Hover over a saved payee in the dropdown and click the star to pin or unpin the name.
+- Long payee names leave space for the star.
+- Simplified the menus while keeping settings export and import in Pro.
+- Simplified the cheque preview and About window, and clarified prompts in both languages.
+
+## 更新日志
+
+- 支持用激活码或授权文件离线激活 Pro，一码一机，永久有效。
+- 在收款人下拉列表中，将鼠标移到已保存的姓名上，点击星标即可置顶或取消置顶。
+- 长收款人名称会为星标留出空间。
+- 精简操作菜单，保留设置导出和导入功能。
+- 简化套打预览和关于窗口的信息展示，优化中英文界面及操作提示。
+
 <!-- release standard-v1.7.7 -->
 ## Standard V1.7.7
 

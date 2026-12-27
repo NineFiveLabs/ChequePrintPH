@@ -1,6 +1,6 @@
 <h1 align="center">ChequePrintPH</h1>
 <p align="center"><b>Professional Cheque Printing Software for the Philippines</b><br>菲律宾专业支票套打软件</p>
-<p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.7</code>　<code>🟣 Pro V2.7.7</code>　<code>🟢 Offline</code></p>
+<p align="center"><code>Windows</code>　<code>🔵 Standard V1.8.0</code>　<code>🟣 Pro V2.8.0</code>　<code>🟢 Offline</code></p>
 <p align="center">Philippine Bank Layouts · Print Calibration · Offline Access · Bilingual Interface<br>菲律宾银行版式 · 打印校准 · 离线使用 · 中英双语</p>
 
 [English website](https://ninefivelabs.github.io/ChequePrintPH/) · [中文官网](https://ninefivelabs.github.io/ChequePrintPH/zh/)
@@ -20,36 +20,42 @@ Print Philippine cheques offline on Windows. Choose your edition below, then ver
 
 ChequePrintPH 支持在 Windows 上离线套打菲律宾支票。请先选择版本，下载后核对对应的安装包。
 
-### 🔵 ChequePrintPH Standard · 标准版 `V1.7.7`
+### 🔵 ChequePrintPH Standard · 标准版 `V1.8.0`
 
-Preview your cheque and fine-tune print alignment before printing.
+Free to use. Preview your cheque and fine-tune print alignment before printing.
 
-适用于日常支票打印，支持精准套打、打印预览及位置校准。
+免费使用。适用于日常支票打印，支持精准套打、打印预览及位置校准。
 
-[![Download for Windows / 立即下载](screenshots/download.svg)](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.7/ChequePrintPH-Setup-V1.7.7.exe)
+[![Download for Windows / 立即下载](screenshots/download.svg)](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.0/ChequePrintPH-Setup-V1.8.0.exe)
 
-`ChequePrintPH-Setup-V1.7.7.exe` · 318.0 KiB
+`ChequePrintPH-Setup-V1.8.0.exe` · 324.0 KiB
 
-[Release notes / 更新日志](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.7) · [SHA-256 / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.7/SHA256.V1.7.7.txt)
+[Release notes / 更新日志](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.0) · [SHA-256 / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.0/SHA256.V1.8.0.txt)
 
 <a name="checksum"></a>
 
 **Standard SHA-256 / 标准版文件校验值**
 
 ```text
-3e4abd13bd97a882df520da9caf0dc15b5bdb1f570df267d677e0211207439fb
+14175a4654912c88e23ec55022c58c67611b11e78360501c649401682a1ff786
 ```
 
 <br>
 
 ---
 
-### 🟣 ChequePrintPH Pro · 专业版 `V2.7.7`
+### 🟣 ChequePrintPH Pro · 专业版 `V2.8.0`
 
 Pro includes all Standard features, custom fonts, independent text sizes and prefixes and suffixes to help deter alterations.
 
 包含标准版全部功能，可自定义字体、独立调整各字段字号，并设置防篡改前后缀。
 
+> **Before upgrading / 升级前请注意**
+>
+> GitHub access lets you download Pro. To activate it, obtain a permanent code or license file for your device from Ninefive Labs. Keep it for reinstallation.
+>
+> GitHub 授权用于下载安装包。升级前，请向 Ninefive Labs 获取本机的永久激活码或授权文件，并妥善保管以便重装。
+>
 > **[Request Pro access or check status / 私密申请或查询进度](https://chequeprintph-access.msft-xyz.workers.dev/)**
 >
 > Sign in with GitHub to apply privately or check your status. After approval, accept the GitHub invitation before downloading.
@@ -62,14 +68,14 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 >
 > **仅限已授权用户下载。** 请使用已获授权的 GitHub 账号登录。
 
-[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.7)
+[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.0)
 
 <a name="pro-checksum"></a>
 
 **Pro SHA-256 / 专业版文件校验值**
 
 ```text
-a4f39e3dfcb3b5bf9a533dc9b32f915cc1d5d07fd1dbf728271e35e2fff3643d
+f58b21c30e14ea12e04dc45531e57a85b4b1fe79f1a2e8826b246d064929934b
 ```
 
 <br>
@@ -125,6 +131,9 @@ a4f39e3dfcb3b5bf9a533dc9b32f915cc1d5d07fd1dbf728271e35e2fff3643d
 | Selective printing / 指定字段打印 | ✅ | ✅ |
 | Offline access / 离线使用 | ✅ | ✅ |
 | Bilingual interface / 中英双语界面 | ✅ | ✅ |
+| Pin payees in the dropdown / 在下拉列表中置顶收款人 | ✅ | ✅ |
+| Export and import settings / 导出和导入设置 | — | ✅ |
+| Permanent offline activation for one device / 一码一机永久离线激活 | — | ✅ |
 | Additional alignment profiles / 备用校准方案 | — | ✅ |
 | Custom fonts / 自定义字体 | — | ✅ |
 | Font styles / 自定义字体样式 | — | ✅ |
@@ -152,10 +161,10 @@ Open PowerShell in the folder containing the installer. Run **only the command f
 
 在安装包所在文件夹打开 PowerShell，**只运行对应版本的命令**。请核对全部 64 位字符，字母大小写不影响结果。
 
-### 🔵 Standard V1.7.7 ｜ 标准版
+### 🔵 Standard V1.8.0 ｜ 标准版
 
 ```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.7.7.exe" -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.8.0.exe" -Algorithm SHA256).Hash
 ```
 
 > [!IMPORTANT]
@@ -165,10 +174,10 @@ Open PowerShell in the folder containing the installer. Run **only the command f
 
 ---
 
-### 🟣 Pro V2.7.7 ｜ 专业版
+### 🟣 Pro V2.8.0 ｜ 专业版
 
 ```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-Setup-V2.7.7.exe" -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-Setup-V2.8.0.exe" -Algorithm SHA256).Hash
 ```
 
 > [!IMPORTANT]
@@ -221,8 +230,8 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 
 | Edition / 版本 | Version / 版本号 | Release notes / 更新日志 |
 |---|:---:|:---:|
-| 🔵 Standard 标准版 | V1.7.7 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.7) |
-| 🟣 Pro 专业版 | V2.7.7 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.7) |
+| 🔵 Standard 标准版 | V1.8.0 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.0) |
+| 🟣 Pro 专业版 | V2.8.0 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.0) |
 
 [All releases / 全部版本 →](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 

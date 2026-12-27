@@ -36,11 +36,17 @@ Check the print queue, paper feed and printer before resubmitting. A queued job 
 
 审核通过后，使用申请账号在邀请邮件或 GitHub 通知中接受邀请，再查询状态并下载。出现 404 时请检查登录账号和邀请状态。请勿在公开 Issue 填写申请资料。
 
+### How do I activate Pro? / 如何激活专业版？
+
+Open Pro, copy the device ID and share it privately with Ninefive Labs. Paste the activation code or import the license file, then activate offline. A license covers one device permanently. Get a license for the new device if you change computers. Do not post device IDs or codes in public issues.
+
+打开 Pro，复制机器码并私下提供给 Ninefive Labs。粘贴激活码或导入授权文件，即可离线激活。授权永久有效，仅限一台设备。更换电脑需要新设备的授权。请勿在公开 Issue 中发布机器码或激活码。
+
 ### How do I update or move to another PC? / 如何更新或换电脑？
 
-Export saved settings from Settings. Keep the backup private. Install the latest version of the same edition and import the backup if needed. Check printer and paper settings on a new PC. Extra Pro alignment profiles are selected per session.
+Install the latest version of the same edition. Both editions can transfer payees. In Pro, you can also export and import settings. Keep backups private. Check printer and paper settings on a new PC. Extra Pro alignment profiles are selected per session.
 
-在设置中导出已保存的配置，妥善保管备份。安装同一版本系列的最新安装包，按需导入。换电脑后请重新核对打印机和纸型。重新打开 Pro 后，请按需重新选择备用校准方案。
+安装同一版本系列的最新安装包。两版均可导入导出收款人名单。Pro 还可导出和导入设置。请妥善保管备份。换电脑后请重新核对打印机和纸型。重新打开 Pro 后，请按需重新选择备用校准方案。
 
 ### Why a Windows warning? / 为什么 Windows 提示风险？
 
