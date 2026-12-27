@@ -4,6 +4,45 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 
 仅提供已验证的最新版安装包。以下保留历史更新记录。
 
+<!-- release standard-v1.8.2 -->
+## Standard V1.8.2
+
+Standard is free to use. Print cheques from all Philippine banks, preview the fields and fine-tune alignment. Print offline in English or Simplified Chinese.
+
+ChequePrintPH 标准版 V1.8.2 正式发布。免费使用，支持全菲银行、中英文界面、离线打印和打印位置校准。
+
+
+### English
+- Vertically centered text in English and Simplified Chinese drop-down menus and submenus. Menu sizes and fonts are unchanged.
+
+- Print coordinates and printed font sizes remain unchanged.
+
+简体中文
+- 修正中英文下拉菜单及子菜单文字偏上的问题，保留原有菜单尺寸和字体。
+
+- 实际打印坐标和字号保持不变。
+
+<!-- release pro-v2.8.2 -->
+## Pro V2.8.2
+
+Pro includes all Standard features, custom fonts, individual field sizes and settings backup and restore. Each license permanently activates one device. You can activate and print offline.
+
+ChequePrintPH 专业版 V2.8.2 正式发布。包含标准版全部功能，支持自定义字体、独立调整字段字号、设置备份与恢复。一码一机，永久授权，可离线激活和打印。
+
+Existing V2.8.0 and V2.8.1 licenses remain valid on the same device. Keep your activation code or license file for reinstallation.
+同一台设备可继续使用 V2.8.0 和 V2.8.1 的授权。请妥善保存激活码或授权文件，以备重装时使用。
+
+
+### English
+- Vertically centered text in English and Simplified Chinese drop-down menus and submenus. Menu sizes and fonts are unchanged.
+- Fixed small amount figures in the live preview under Fonts. The figures now use the same display sizing as the home preview.
+- Print coordinates and printed font sizes remain unchanged.
+
+简体中文
+- 修正中英文下拉菜单及子菜单文字偏上的问题，保留原有菜单尺寸和字体。
+- 修复字体设置中即时预览的数字金额偏小问题，显示大小与首页套打预览保持一致。
+- 实际打印坐标和字号保持不变。
+
 <!-- release standard-v1.8.0 -->
 ## Standard V1.8.0
 
