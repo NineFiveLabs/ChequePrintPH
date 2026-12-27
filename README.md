@@ -12,7 +12,7 @@
 <br>
 
 <a name="downloads"></a>
-[FAQ / 常见问题](FAQ.md) · [Release history / 历史更新](CHANGELOG.md) · [Privacy / 隐私说明](PRIVACY.md) · [Security / 安全说明](SECURITY.md)
+[FAQ / 常见问题](docs/FAQ.md) · [Release history / 历史更新](docs/CHANGELOG.md) · [Privacy / 隐私说明](docs/PRIVACY.md) · [Security / 安全说明](SECURITY.md)
 
 ## 📦 Downloads ｜ 软件下载
 
