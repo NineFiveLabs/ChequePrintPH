@@ -82,7 +82,7 @@ function stage(list,file){
   }
   for(const path of files)writeFileSync(path,render(read(path),state.data));
   if(process.env.GITHUB_ACTIONS==='true'){
-    const log='CHANGELOG.md';
+    const log='docs/CHANGELOG.md';
     let history=read(log);
     const entries=[];
     for(const {keep} of state.plans){
