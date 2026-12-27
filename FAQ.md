@@ -14,9 +14,9 @@ All Philippine banks. Verify your cheque format before printing.
 
 ### How do I check alignment? / 如何校准？
 
-Select the bank, printer, paper size and feed direction. Save the test sheets from Help and print on A4 at 100% without scaling. Check the ruler, cut out the sheet and use it to check all four fields. Under Print, adjust alignment in millimetres, then save. Check again after a printer or layout change.
+Select the bank, printer, paper size and feed direction. Print on plain paper and compare all four fields with your cheque. Under Print, adjust alignment in millimetres, then save. Check again after a printer or layout change.
 
-选择银行、打印机、纸型及进纸方向。从帮助菜单保存模板，A4 纸按 100% 打印，关闭缩放。核对标尺后沿裁切线裁开，试打并检查四个字段。从打印菜单按毫米校准并保存。更换打印机或票面后请重新核对。
+选择银行、打印机、纸型及进纸方向。用普通纸试打，与支票叠放核对四个字段的位置。从打印菜单按毫米校准并保存。更换打印机或票面后请重新核对。
 
 ### Why did the text shrink? / 为什么字号变小？
 

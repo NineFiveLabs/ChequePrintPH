@@ -125,7 +125,6 @@ a4f39e3dfcb3b5bf9a533dc9b32f915cc1d5d07fd1dbf728271e35e2fff3643d
 | Selective printing / 指定字段打印 | ✅ | ✅ |
 | Offline access / 离线使用 | ✅ | ✅ |
 | Bilingual interface / 中英双语界面 | ✅ | ✅ |
-| Offline test sheets and settings backup / 离线试打模板及设置备份 | ✅ | ✅ |
 | Additional alignment profiles / 备用校准方案 | — | ✅ |
 | Custom fonts / 自定义字体 | — | ✅ |
 | Font styles / 自定义字体样式 | — | ✅ |
