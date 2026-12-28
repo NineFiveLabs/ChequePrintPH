@@ -34,11 +34,16 @@ for(const path of ['README.md','site/index.html','site/zh/index.html']){
   const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
   assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
   assert(sample.includes('ChequePrintPH-Pro-Setup-V2.11.8.exe'));
-  const link='https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.11.8/SHA256.V2.11.8.txt';
+  const link='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V2.11.8.txt';
   if(path==='README.md'){
     assert(sample.includes(']('+link+')'));
-    assert.throws(()=>render(sample+'\n'+link.replace('SHA256.V2.11.8.txt','ChequePrintPH-Pro-Setup-V2.11.8.exe'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}),/Unexpected direct Pro asset link/);
+    assert.throws(()=>render(sample+'\n'+'https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.11.8/ChequePrintPH-Pro-Setup-V2.11.8.exe',{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}),/Unexpected direct Pro asset link/);
   }
   assert(!sample.replace(']('+link+')','').includes('/download/pro-'));
-  assert(!sample.includes('V2.7.5'));
+  const original=readFileSync(path,'utf8');
+  const normalize=t=>t.replace(/\b[a-f0-9]{64}\b/gi,'#').replace(/[0-9.]+ KiB/g,'SIZE').replace(/\d+\.\d+\.\d+/g,'VERSION');
+  assert.equal(normalize(sample),normalize(original));
+  for(const m of original.matchAll(/releases\/tag\/(?:standard|pro)-v(\d+\.\d+\.\d+)/g)){
+    if(!['1.10.9','2.11.8'].includes(m[1]))assert(!sample.includes(m[1]),'Stale version in '+path);
+  }
 }

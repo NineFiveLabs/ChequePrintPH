@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {latest,checkStandard,checkPro,render,ensureStandardLatest,releaseApi} from './sync.mjs';
@@ -82,6 +82,11 @@ function stage(list,file){
   }
   for(const path of files)writeFileSync(path,render(read(path),state.data));
   if(process.env.GITHUB_ACTIONS==='true'){
+    const {pro,proHash}=state.data;
+    mkdirSync('docs/checksums',{recursive:true});
+    const checksum='docs/checksums/Pro-V'+pro+'.txt';
+    writeFileSync(checksum,proHash+'  ChequePrintPH-Pro-Setup-V'+pro+'.exe\n');
+    execFileSync('git',['add','--',checksum]);
     const log='docs/CHANGELOG.md';
     let history=read(log);
     const entries=[];

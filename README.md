@@ -72,8 +72,8 @@ a2ca71f9947aae924eebfe0693f1da39f1dcf7b741edc4bc4caa66653fb15a83
 69b2e6453f58ec8198618b5df8239669f39408df2aeb39cc3fcb3092ec93c945
 ```
 
-[Download checksum file / 下载校验文件](https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.8.5/SHA256.V2.8.5.txt)  
-Authorized GitHub accounts only. / 仅限已授权的 GitHub 账号下载。
+[Download checksum file / 下载校验文件](https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V2.8.5.txt)  
+Installer for authorized accounts only. / 安装包仅限已授权账号下载。
 
 </details>
 

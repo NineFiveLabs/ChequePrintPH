@@ -20,7 +20,9 @@ assert.equal(layout(readFileSync('README.md','utf8')),
   'Release sync changed the README layout');
 console.log('Bilingual README layout preserved.');
 const readme=readFileSync('README.md','utf8');
-for(const [edition,repo] of [['standard','NinefiveLabs/ChequePrintPH'],['pro','NinefiveLabsPro/ChequePrintPH-Pro']]){
+for(const edition of ['standard','pro']){
   const version=readme.split('releases/tag/'+edition+'-v')[1]?.match(/^\d+\.\d+\.\d+/)?.[0];
-  assert(version && readme.includes('https://github.com/'+repo+'/releases/download/'+edition+'-v'+version+'/SHA256.V'+version+'.txt'), 'Check '+edition+' checksum link');
+  const link=edition==='pro'?'https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V'+version+'.txt':
+    'https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v'+version+'/SHA256.V'+version+'.txt';
+  assert(version && readme.includes(link), 'Check '+edition+' checksum link');
 }
