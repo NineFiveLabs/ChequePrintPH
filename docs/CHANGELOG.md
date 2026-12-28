@@ -4,6 +4,24 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 
 仅提供已验证的最新版安装包。以下保留历史更新记录。
 
+<!-- release standard-v1.8.5 -->
+## Standard V1.8.5
+
+### English
+- Fixed cheque printing alignment.
+
+### 简体中文
+- 修复支票打印坐标偏差。
+
+<!-- release pro-v2.8.5 -->
+## Pro V2.8.5
+
+### English
+- Fixed cheque printing alignment.
+
+### 简体中文
+- 修复支票打印坐标偏差。
+
 <!-- release standard-v1.8.2 -->
 ## Standard V1.8.2
 

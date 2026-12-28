@@ -12,19 +12,19 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3>🟢 Standard V1.8.2 · 标准版</h3>
+<h3>🟢 Standard V1.8.5 · 标准版</h3>
 <p>Pin payees, import and export lists, convert amounts to English words, add crossing lines and choose which fields to print.</p>
 <p>支持收款人置顶、名单导入导出、金额转英文、支票划线和指定字段打印。</p>
 </td>
 <td width="50%" valign="top">
-<h3>🔵 Pro V2.8.2 · 专业版</h3>
+<h3>🔵 Pro V2.8.5 · 专业版</h3>
 <p>All Standard features, plus custom fonts, field sizes, settings backup and anti-alteration prefixes and suffixes.</p>
 <p>包含标准版全部功能，可自定义字体、单独调整字号、备份与恢复设置，添加防篡改前后缀。</p>
 </td>
 </tr>
 <tr>
 <td valign="top">
-<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.2/ChequePrintPH-Setup-V1.8.2.exe"><img src="assets/standard.svg" width="290" alt="Download for Windows / 下载 Windows 版"></a>
+<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.5/ChequePrintPH-Setup-V1.8.5.exe"><img src="assets/standard.svg" width="290" alt="Download for Windows / 下载 Windows 版"></a>
 <p><b>Free to use / 免费使用</b> · 328.0 KiB</p>
 <p>Print offline in English or Simplified Chinese.<br>支持中英文界面和离线打印。</p>
 </td>
@@ -35,8 +35,8 @@
 </td>
 </tr>
 <tr>
-<td><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.2">Release notes / 更新日志</a>　·　<a href="#checksum">SHA-256 ↓</a></td>
-<td><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.2">Release notes / 更新日志</a>　·　<a href="#pro-checksum">SHA-256 ↓</a></td>
+<td><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.5">Release notes / 更新日志</a>　·　<a href="#checksum">SHA-256 ↓</a></td>
+<td><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.5">Release notes / 更新日志</a>　·　<a href="#pro-checksum">SHA-256 ↓</a></td>
 </tr>
 </table>
 
@@ -50,13 +50,13 @@
 <details>
 <summary><b>Standard SHA-256 · 标准版文件校验值</b></summary>
 
-`ChequePrintPH-Setup-V1.8.2.exe`
+`ChequePrintPH-Setup-V1.8.5.exe`
 
 ```text
-b1480c748b90efa5841b24551bef873774090196d11924fd7707d65ccb7dfad4
+a2ca71f9947aae924eebfe0693f1da39f1dcf7b741edc4bc4caa66653fb15a83
 ```
 
-[Download checksum file / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.2/SHA256.V1.8.2.txt)
+[Download checksum file / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.5/SHA256.V1.8.5.txt)
 
 </details>
 
@@ -66,13 +66,13 @@ b1480c748b90efa5841b24551bef873774090196d11924fd7707d65ccb7dfad4
 <details>
 <summary><b>Pro SHA-256 · 专业版文件校验值</b></summary>
 
-`ChequePrintPH-Pro-Setup-V2.8.2.exe`
+`ChequePrintPH-Pro-Setup-V2.8.5.exe`
 
 ```text
-a203aa849c0dabed6fee25bcca804fd3dbc57870a7cc5ad70d6cc332cd1265c3
+69b2e6453f58ec8198618b5df8239669f39408df2aeb39cc3fcb3092ec93c945
 ```
 
-[Download checksum file / 下载校验文件](https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.8.2/SHA256.V2.8.2.txt)  
+[Download checksum file / 下载校验文件](https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.8.5/SHA256.V2.8.5.txt)  
 Authorized GitHub accounts only. / 仅限已授权的 GitHub 账号下载。
 
 </details>
@@ -160,10 +160,10 @@ Open PowerShell in the folder containing the installer. Run **only the command f
 
 在安装包所在文件夹打开 PowerShell，**只运行对应版本的命令**。请核对全部 64 位字符，字母大小写不影响结果。
 
-### 🟢 Standard V1.8.2 ｜ 标准版
+### 🟢 Standard V1.8.5 ｜ 标准版
 
 ```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.8.2.exe" -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.8.5.exe" -Algorithm SHA256).Hash
 ```
 
 > [!IMPORTANT]
@@ -173,10 +173,10 @@ Open PowerShell in the folder containing the installer. Run **only the command f
 
 ---
 
-### 🔵 Pro V2.8.2 ｜ 专业版
+### 🔵 Pro V2.8.5 ｜ 专业版
 
 ```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-Setup-V2.8.2.exe" -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-Setup-V2.8.5.exe" -Algorithm SHA256).Hash
 ```
 
 > [!IMPORTANT]
@@ -229,8 +229,8 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 
 | Edition / 版本 | Version / 版本号 | Release notes / 更新日志 |
 |---|:---:|:---:|
-| 🟢 Standard 标准版 | V1.8.2 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.2) |
-| 🔵 Pro 专业版 | V2.8.2 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.2) |
+| 🟢 Standard 标准版 | V1.8.5 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.8.5) |
+| 🔵 Pro 专业版 | V2.8.5 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.8.5) |
 
 [FAQ / 常见问题](docs/FAQ.md) · [Release history / 历史更新](docs/CHANGELOG.md) · [Privacy / 隐私说明](docs/PRIVACY.md) · [Security / 安全说明](SECURITY.md)
 
