@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ninefivelabs.github.io/ChequePrintPH/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/guides/print-cheques/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/guides/printer-alignment/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/guides/peso-amount-in-words/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/guides/install-windows/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/guides/standard-vs-pro/</loc></url>
   <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/guides/print-cheques/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/guides/printer-alignment/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/guides/peso-amount-in-words/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/guides/install-windows/</loc></url>
+  <url><loc>https://ninefivelabs.github.io/ChequePrintPH/zh/guides/standard-vs-pro/</loc></url>
 </urlset>
