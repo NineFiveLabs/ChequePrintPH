@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {latest,checkStandard,checkPro,render,ensureStandardLatest,releaseApi} from './sync.mjs';
+import {canonicalOwner,latest,checkStandard,checkPro,render,ensureStandardLatest,releaseApi} from './sync.mjs';
 
 const repo='NinefiveLabs/ChequePrintPH';
 const editions=['standard','pro'];
@@ -134,7 +134,7 @@ function finish(state){
   assert.equal(failures.length,0,'Review blocked editions: '+failures.join(', '));
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-  assert.equal(process.env.GITHUB_REPOSITORY,repo);
+  assert.equal(canonicalOwner(process.env.GITHUB_REPOSITORY),repo);
   const [mode,file]=process.argv.slice(2);
   if(mode==='stage')stage(parse(file).flat(),file+'.plan');
   else if(mode==='finish')finish(parse(file+'.plan'));

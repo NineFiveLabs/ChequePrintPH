@@ -5,6 +5,11 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 
 const base='https://github.com/NinefiveLabs/ChequePrintPH/releases/';
+// Normalize only the owner segment. Keep origin, repository, tag and asset exact.
+export function canonicalOwner(value, prefix=''){
+  if(typeof value!=='string' || !value.startsWith(prefix))return value;
+  return prefix+value.slice(prefix.length).replace(/^ninefivelabs\//i,'NinefiveLabs/');
+}
 const version=/^([0-9]+)\.([0-9]+)\.([0-9]+)$/;
 export function latest(list,edition) {
   const stable=list.filter(r=>!r.draft && !r.prerelease && r.tag_name.startsWith(edition+'-v'))
@@ -14,7 +19,7 @@ export function latest(list,edition) {
 }
 function asset(r,name){
   const a=r.assets.find(x=>x.name===name && x.state==='uploaded');
-  assert(a && a.size>0 && a.browser_download_url===base+'download/'+r.tag_name+'/'+name,'Missing or invalid '+name);
+  assert(a && a.size>0 && canonicalOwner(a.browser_download_url,'https://github.com/')===base+'download/'+r.tag_name+'/'+name,'Missing or invalid '+name);
   return a;
 }
 function download(a){

@@ -1,6 +1,24 @@
 import assert from 'node:assert/strict';
 import {select,retire} from './retain.mjs';
-import {checkStandard,checkPro} from './sync.mjs';
+import {canonicalOwner,checkStandard,checkPro} from './sync.mjs';
+const repo='NinefiveLabs/ChequePrintPH';
+const path='ChequePrintPH/releases/download/standard-v1.2.3/';
+const names=['ChequePrintPH-Setup-V1.2.3.exe','SHA256.V1.2.3.txt'];
+function verifyUrls(root){
+  const assets=names.map(name=>({name,state:'uploaded',size:1,browser_download_url:root+name}));
+  checkStandard({assets,v:'1.2.3',tag_name:'standard-v1.2.3'},()=>{throw Error('validated both URLs')});
+}
+for(const owner of ['NinefiveLabs','NineFiveLabs','ninefivelabs']){
+  assert.equal(canonicalOwner(owner+'/ChequePrintPH'),repo);
+  assert.throws(()=>verifyUrls('https://github.com/'+owner+'/'+path),/validated both URLs/);
+}
+for(const bad of [undefined,'NineFiveLabsPro/ChequePrintPH','NineFiveLabs/Other','NineFiveLabs/chequeprintph']){
+  assert.notEqual(canonicalOwner(bad),repo);
+}
+for(const root of ['https://github.com.evil.invalid/NineFiveLabs/'+path,'https://github.com/NineFiveLabsPro/'+path,
+  'https://github.com/NineFiveLabs/'+path.toLowerCase(),'https://github.com/NineFiveLabs/'+path.replace('v1','v2')]){
+  assert.throws(()=>verifyUrls(root),/Missing or invalid/);
+}
 const mk=(id,tag_name,extra={})=>({id,tag_name,assets:[],sha:'tag'+id,draft:false,prerelease:false,...extra});
 const old=[mk(1,'standard-v1.7.9'),mk(2,'pro-v2.7.9')];
 const s=mk(3,'standard-v1.7.10'),p=mk(4,'pro-v2.7.10');
