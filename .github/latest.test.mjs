@@ -32,6 +32,7 @@ assert.throws(()=>proDigest({body:''}));
 assert.throws(()=>proDigest({body:'SHA-256: '+hash},proHash));
 for(const path of ['README.md','site/index.html','site/zh/index.html']){
   const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
+  assert(sample.includes('https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest'));
   assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
   assert(sample.includes('ChequePrintPH-Pro-Setup-V2.11.8.exe'));
   const link='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V2.11.8.txt';

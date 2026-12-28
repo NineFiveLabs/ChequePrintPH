@@ -88,6 +88,7 @@ export function render(input,{std,pro,size,hash,proHash}){
   assert(out.includes(hash) && out.includes(size));
   const checksumLink='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V'+pro+'.txt';
   if(input.includes('<a name="pro-checksum"></a>'))assert(out.includes(']('+checksumLink+')'));
+  assert(out.includes('https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest'), 'Missing stable Pro entry');
   assert(!out.includes('/download/pro-'),'Unexpected direct Pro asset link');
   return out;
 }

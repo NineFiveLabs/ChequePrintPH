@@ -35,7 +35,7 @@ Print checks from any Philippine bank offline. Enter a payee, issue date and pes
 <td valign="top">
 <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub"><img src="assets/pro.svg" width="290" alt="Request Pro access / 申请 Pro 下载权限"></a>
 <p><a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Check%20status">Check status / 查询申请进度</a></p>
-<p><a href="https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/latest"><b>Download Pro / 下载专业版</b></a><br>Authorized GitHub accounts only.<br>仅限已授权的 GitHub 账号下载。</p>
+<p><a href="https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest"><b>Download Pro / 下载专业版</b></a><br>Authorized GitHub accounts only.<br>仅限已授权的 GitHub 账号下载。</p>
 </td>
 </tr>
 <tr>
