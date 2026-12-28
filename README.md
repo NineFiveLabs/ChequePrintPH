@@ -1,10 +1,14 @@
 <h1 align="center">ChequePrintPH</h1>
 
-<p align="center"><b>Print cheques from all Philippine banks on Windows</b><br>菲律宾支票套打软件 · 支持全菲银行</p>
+<p align="center"><b>Free cheque printing software for the Philippines · Standard for Windows</b><br>菲律宾支票打印软件 · 标准版免费 · 支持全菲银行套打</p>
 
 <p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a></p>
 
 <p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">Verify / 校验</a></p>
+
+Print checks from any Philippine bank offline. Enter a payee, issue date and peso amount to preview the cheque with the amount in English words. Standard requires no account.
+
+标准版无需注册。输入收款人、签发日期和比索金额，即可离线预览支票和自动生成的英文金额。
 
 <a name="downloads"></a>
 ## Choose your edition ｜ 选择适合你的版本
@@ -133,6 +137,18 @@ Select your bank and preview the cheque before printing. Check alignment again w
 > 将普通纸试打样张叠在支票上，对光检查日期、收款人、数字金额和英文金额是否对齐。
 
 <br>
+
+## Cheque printing guides ｜ 支票套打教程
+
+| English | 简体中文 |
+| --- | --- |
+| [How to print a cheque in the Philippines](https://ninefivelabs.github.io/ChequePrintPH/guides/print-cheques/) | [菲律宾支票怎么打印？](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/print-cheques/) |
+| [Cheque printing alignment guide](https://ninefivelabs.github.io/ChequePrintPH/guides/printer-alignment/) | [支票打印位置校准指南](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/printer-alignment/) |
+| [Philippine peso amounts in words](https://ninefivelabs.github.io/ChequePrintPH/guides/peso-amount-in-words/) | [菲律宾支票金额如何转成英文](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/peso-amount-in-words/) |
+| [Install ChequePrintPH on Windows](https://ninefivelabs.github.io/ChequePrintPH/guides/install-windows/) | [Windows 支票打印软件安装指南](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/install-windows/) |
+| [ChequePrintPH Standard vs Pro](https://ninefivelabs.github.io/ChequePrintPH/guides/standard-vs-pro/) | [免费标准版与专业版怎么选？](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/standard-vs-pro/) |
+
+[Website FAQ](https://ninefivelabs.github.io/ChequePrintPH/#faq) · [官网常见问题](https://ninefivelabs.github.io/ChequePrintPH/zh/#faq)
 
 <a name="screens"></a>
 ## Screenshots ｜ 应用截图
