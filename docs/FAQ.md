@@ -32,9 +32,9 @@ Check the print queue, paper feed and printer before resubmitting. A queued job 
 
 ### How do I get Pro? / 如何申请专业版？
 
-[Apply privately or check status / 私密申请或查询](https://chequeprintph-access.msft-xyz.workers.dev/). After approval, accept the invitation in your email or [GitHub notifications](https://github.com/notifications). Sign in with that account. A 404 may mean you are signed out or access is pending.
+[Apply privately or check status / 私密申请或查询](https://chequeprintph-access.msft-xyz.workers.dev/). After approval, check the email linked to your GitHub account first. If the invitation is missing, try [GitHub Notifications](https://github.com/notifications). Accept the invitation and download Pro with the same account. A 404 may mean you are signed out or access is pending.
 
-审核通过后，使用申请账号在邀请邮件或 GitHub 通知中接受邀请，再查询状态并下载。出现 404 时请检查登录账号和邀请状态。请勿在公开 Issue 填写申请资料。
+审核通过后，请先查看 GitHub 注册邮箱。找不到邀请邮件时，可查看 [GitHub 站内通知](https://github.com/notifications)。接受邀请后，用同一账号下载 Pro。出现 404 时请检查登录账号和邀请状态。请勿在公开 Issue 填写申请资料。
 
 ### How do I activate Pro? / 如何激活专业版？
 

@@ -46,9 +46,9 @@ Print checks from any Philippine bank offline. Enter a payee, issue date and pes
 
 > **Pro access & activation ｜ 专业版下载与激活**
 >
-> Apply privately with GitHub. Once approved, accept the invitation to download Pro. Get a permanent offline activation code or license file from Ninefive Labs for each device. Keep it for reinstallation.
+> Apply privately with GitHub. After approval, check the email linked to your GitHub account first. If the invitation is missing, try [GitHub Notifications](https://github.com/notifications). Accept the invitation and download Pro with the same account. Get a permanent offline activation code or license file from Ninefive Labs for each device. Keep it for reinstallation.
 >
-> 使用 GitHub 私密申请，审核通过后接受邀请即可下载。请向 Ninefive Labs 获取本机的永久离线激活码或授权文件，一码一机，请妥善保管以备重装。
+> 使用 GitHub 私密申请。审核通过后，请先查看 GitHub 注册邮箱。找不到邀请邮件时，可查看 [GitHub 站内通知](https://github.com/notifications)。接受邀请后，用同一账号下载 Pro。请向 Ninefive Labs 获取本机的永久离线激活码或授权文件，一码一机，请妥善保管以备重装。
 
 <a name="checksum"></a>
 <details>
