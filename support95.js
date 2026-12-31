@@ -1,10 +1,7 @@
 // NineFiveLabs support. No credentials or chat data in the parent page.
 (async()=>{
  const origin='https://ninefivelabs-support.msft-xyz.workers.dev'
- const r=await fetch(origin+'/status',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
- if(!r.ok)return
- const data=await r.json()
- if(data.service!=='support95-v1'||data.live!==true||document.getElementById('nf95-support'))return
+ if(document.getElementById('nf95-support'))return
  const container=document.createElement('div')
  container.id='nf95-support'
  const root=container.attachShadow({mode:'closed'})
@@ -20,17 +17,39 @@
 <path fill="#FFCF43" fill-rule="evenodd" d="M23 67l10-14C13 55 12 27 32 27c14 0 20 13 12 25L34 67zm9-31a5 5 0 1 0 0 10 5 5 0 1 0 0-10M51 28h25v9H60l-.5 5C82 36 85 68 63 68c-7 0-12-3-15-8l8-5c4 7 12 5 12 0 0-5-6-7-10-3l-8-3z"/>
 </svg></button>`
  const label=/^zh/i.test(navigator.languages?.[0]||navigator.language)?'联系客服':'Contact us'
- const b=root.querySelector('button');b.append(label)
- let frame
- b.onclick=()=>{
+ const b=root.querySelector('button');const caption=document.createElement('span');caption.textContent=label;b.append(caption)
+ const cn=label==='联系客服'
+ const note=document.createElement('section')
+ note.setAttribute('role','status')
+ note.style.cssText='background:white;color:#142545;padding:15px;width:min(300px,calc(100vw - 64px));margin-bottom:10px;border-radius:14px;box-shadow:0 3px 24px #07194133;font:15px/1.55 system-ui'
+ note.hidden=true;root.prepend(note)
+ let frame,loading=false
+ const reset=()=>{if(location.hash==='#support')history.replaceState(null,'',location.pathname+location.search)}
+ b.onclick=async()=>{
+  if(loading)return
+  if(!note.hidden){note.hidden=true;caption.textContent=label;reset();return}
+  loading=true
+  note.hidden=false;note.textContent=cn?'正在连接客服…':'Connecting to support…'
+  try{
+   const r=await fetch(origin+'/status',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(data.service!=='support95-v1'||data.live!==true)throw Error()
+   note.hidden=true
+  }catch{
+   note.textContent=cn?'私密咨询暂未开放或连接中断。尚未发送消息，请稍后重试。请勿在公开的 GitHub Issues 留下个人信息。':'Private support is currently unavailable. Nothing was sent. Please try again later. Keep personal information out of public GitHub issues.'
+   caption.textContent=cn?'关闭':'Close';return
+  }finally{loading=false}
   if(frame)return
   frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer'
   frame.src=origin+'/';root.append(frame);b.hidden=true
  }
  window.addEventListener('message',e=>{
   if(frame&&e.origin===origin&&e.source===frame.contentWindow&&e.data==='nf95-close'){
-   frame.remove();frame=null;b.hidden=false;b.focus()
+   frame.remove();frame=null;b.hidden=false;reset();b.focus()
   }
  })
  document.body.append(container)
+ const launch=()=>{if(location.hash==='#support'&&!frame&&note.hidden)b.click()}
+ window.addEventListener('hashchange',launch);launch()
 })().catch(()=>{})
