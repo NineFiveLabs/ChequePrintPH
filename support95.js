@@ -1,0 +1,36 @@
+// NineFiveLabs support. No credentials or chat data in the parent page.
+(async()=>{
+ const origin='https://ninefivelabs-support.msft-xyz.workers.dev'
+ const r=await fetch(origin+'/status',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
+ if(!r.ok)return
+ const data=await r.json()
+ if(data.service!=='support95-v1'||data.live!==true||document.getElementById('nf95-support'))return
+ const container=document.createElement('div')
+ container.id='nf95-support'
+ const root=container.attachShadow({mode:'closed'})
+ root.innerHTML=`<style>
+ :host{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:10000}
+ button{display:flex;align-items:center;gap:8px;background:#071941;border:1px solid #ffffff45;color:#fff;padding:7px 16px 7px 7px;border-radius:40px;box-shadow:0 6px 26px #07194133;font:bold 14px system-ui;cursor:pointer}
+ svg{width:34px;height:34px}button[hidden]{display:none}
+ iframe{display:block;border:0;border-radius:18px;box-shadow:0 8px 40px #07194140;width:min(366px,calc(100vw - 32px));height:min(570px,calc(100dvh - 48px));background:white}
+ </style><button type="button"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<title>NineFiveLabs</title>
+<circle cx="48" cy="48" r="48" fill="#000C31"/>
+<circle cx="48" cy="48" r="44.5" fill="none" stroke="#FFCF43" stroke-width="2"/>
+<path fill="#FFCF43" fill-rule="evenodd" d="M23 67l10-14C13 55 12 27 32 27c14 0 20 13 12 25L34 67zm9-31a5 5 0 1 0 0 10 5 5 0 1 0 0-10M51 28h25v9H60l-.5 5C82 36 85 68 63 68c-7 0-12-3-15-8l8-5c4 7 12 5 12 0 0-5-6-7-10-3l-8-3z"/>
+</svg></button>`
+ const label=/^zh/i.test(navigator.languages?.[0]||navigator.language)?'联系客服':'Contact us'
+ const b=root.querySelector('button');b.append(label)
+ let frame
+ b.onclick=()=>{
+  if(frame)return
+  frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer'
+  frame.src=origin+'/';root.append(frame);b.hidden=true
+ }
+ window.addEventListener('message',e=>{
+  if(frame&&e.origin===origin&&e.source===frame.contentWindow&&e.data==='nf95-close'){
+   frame.remove();frame=null;b.hidden=false;b.focus()
+  }
+ })
+ document.body.append(container)
+})().catch(()=>{})
