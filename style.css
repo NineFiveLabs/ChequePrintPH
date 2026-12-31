@@ -62,3 +62,21 @@ header nav{gap:20px} @media(min-width:821px) and (max-width:1000px){header.wrap 
 .amounts dd{margin:0 0 14px}
 .amounts dd:last-child{margin:0}
 @media(max-width:820px){.guide-list{grid-template-columns:1fr}.lesson p{font-size:16px}header .brand{font-size:18px}header.wrap{gap:6px}.lang{white-space:nowrap;padding:6px 10px}}
+
+.locale95{position:relative;flex:none;margin:0;padding:0;border:0;color:#15564c;z-index:9}
+.locale95 summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font:600 14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;background:#fff;border:1px solid #c6ded7;border-radius:24px;padding:7px 13px;white-space:nowrap}
+.locale95 summary::-webkit-details-marker{display:none}
+.locale95 summary:after{content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:-3px 1px 0 3px}
+.locale95[open] summary:after{transform:rotate(225deg);margin-top:3px}
+.locale95[open] summary,.locale95 summary:hover{background:#ebfaf4;border-color:#94cbbb}
+.locale95 .choices{position:absolute;right:0;top:calc(100% + 7px);width:154px;padding:5px;border-radius:14px;background:white;border:1px solid #cfe5de;box-shadow:0 8px 22px #153c3721}
+.locale95 .choices>*{display:flex;align-items:center;justify-content:space-between;margin:0;width:100%;padding:9px 11px;font:500 14px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;color:#193738;background:white;border:0;border-radius:9px;text-decoration:none;cursor:pointer}
+.locale95 .choices>*:hover{background:#f2f8f6}
+.locale95 .choices>[aria-current=true]{background:#dff6ee;color:#155c4f;font-weight:650}
+.locale95 .choices>[aria-current=true]:after{content:'✓'}
+.locale95 summary svg{width:16px;height:16px}
+header .locale95#chatLang summary{font-size:12px;gap:4px;padding:5px 8px;background:#ffffffb8}
+#chatLang summary svg{width:14px;height:14px}
+@media(max-width:355px){#chatLang summary svg{display:none}.locale95 summary{padding:6px 9px;font-size:13px}}
+@media(max-width:315px){.locale95 summary svg{display:none}}
+header.wrap .brand{white-space:nowrap}@media(max-width:360px){header.wrap .brand{font-size:16px;gap:5px}}@media(max-width:900px){header.wrap nav{display:none}}
