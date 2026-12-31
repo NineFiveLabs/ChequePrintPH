@@ -2,7 +2,7 @@
 
 <p align="center"><b>Free cheque printing software for the Philippines · Standard for Windows</b><br>菲律宾支票打印软件 · 标准版免费 · 支持全菲银行套打</p>
 
-<p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a></p>
+<p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><b>Private support / 私密咨询</b></a></p>
 
 <p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">Verify / 校验</a></p>
 
