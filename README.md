@@ -2,7 +2,11 @@
 
 <p align="center"><b>Free cheque printing software for the Philippines · Standard for Windows</b><br>菲律宾支票打印软件 · 标准版免费 · 支持全菲银行套打</p>
 
-<p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><b>Private support / 私密咨询</b></a></p>
+<p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a></p>
+
+<p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/contact95.svg" width="212" height="40" alt="Contact us / 联系客服"></a></p>
+<p align="center">We recommend messaging us privately before applying for a Pro license.<br>
+申请 Pro 授权前，建议先私信联系我们。</p>
 
 <p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">Verify / 校验</a></p>
 
@@ -251,6 +255,19 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 [FAQ / 常见问题](docs/FAQ.md) · [Release history / 历史更新](docs/CHANGELOG.md) · [Privacy / 隐私说明](docs/PRIVACY.md) · [Security / 安全说明](SECURITY.md)
 
 [All releases / 全部版本 →](https://github.com/NinefiveLabs/ChequePrintPH/releases)
+
+## Private support ｜ 私密咨询
+
+Need help with installation, printing or a Pro license?<br>
+安装、支票打印或 Pro 授权遇到问题？
+
+<a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/contact95.svg" width="212" height="40" alt="Contact us / 联系客服"></a>
+
+We recommend messaging us privately before applying for a Pro license.<br>
+申请 Pro 授权前，建议先私信联系我们。
+
+No sign-in needed. Your conversation stays off public Issues.<br>
+无需登录，聊天内容不会发布到公开的 Issues。
 
 ---
 
