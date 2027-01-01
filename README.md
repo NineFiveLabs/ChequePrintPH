@@ -5,8 +5,7 @@
 <p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a></p>
 
 <p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/contact95.svg" width="212" height="40" alt="Contact us / 联系客服"></a></p>
-<p align="center">We recommend messaging us privately before applying for a Pro license.<br>
-申请 Pro 授权前，建议先私信联系我们。</p>
+<p align="center"><picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/intro-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/intro-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/intro-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/intro.svg" alt="Before requesting Pro access, we recommend messaging us privately. 申请 Pro 权限前，建议先私信联系我们。"></picture></p>
 
 <p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">Verify / 校验</a></p>
 
@@ -263,8 +262,7 @@ Need help with installation, printing or a Pro license?<br>
 
 <a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/contact95.svg" width="212" height="40" alt="Contact us / 联系客服"></a>
 
-We recommend messaging us privately before applying for a Pro license.<br>
-申请 Pro 授权前，建议先私信联系我们。
+<picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/help-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/help-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/help-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/help.svg" alt="For Pro access, we recommend messaging us first for help with the application and activation steps. 申请 Pro 权限前，建议先私信我们，了解申请和激活步骤。"></picture>
 
 No sign-in needed. Your conversation stays off public Issues.<br>
 无需登录，聊天内容不会发布到公开的 Issues。

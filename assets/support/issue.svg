@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="645" height="43.8" viewBox="0 0 645 43.8" role="img" aria-label="Before requesting Pro access, we recommend sending a private message using the button below. 申请 Pro 权限前，建议点击下方按钮先私信联系我们。">
+  <title>Before requesting Pro access, we recommend sending a private message using the button below. 申请 Pro 权限前，建议点击下方按钮先私信联系我们。</title>
+  <g transform="translate(0 3.7)" fill="none" stroke="#105c53">
+    <circle cx="8" cy="8" r="7.1" stroke-width="0.9"/>
+    <circle cx="8" cy="4.7" r=".76" fill="#105c53" stroke="none"/>
+    <path d="M8 7.45v4" stroke-width="1.15" stroke-linecap="round"/>
+  </g>
+  <g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" font-size="13.6" fill="#3e4955">
+    <text x="24" y="16.5" textLength="619" lengthAdjust="spacingAndGlyphs">Before requesting Pro access, we recommend sending a private message using the button below.</text>
+    <text x="24" y="36.9">申请 Pro 权限前，建议点击下方按钮先私信联系我们。</text>
+  </g>
+</svg>
