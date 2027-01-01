@@ -5,7 +5,7 @@
 <p align="center"><a href="https://ninefivelabs.github.io/ChequePrintPH/">English website</a>　·　<a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">中文官网</a>　·　<a href="docs/FAQ.md">FAQ / 常见问题</a><br>
 <a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/intro-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/intro-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/intro-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/intro.svg" alt="Contact us / 联系客服 — Before requesting Pro access, we recommend messaging us privately. 申请 Pro 权限前，建议先私信联系我们。"></picture></a></p>
 
-<p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">Verify / 校验</a></p>
+<p align="center"><a href="#downloads">Downloads / 下载</a>　·　<a href="#features">Compare / 对比</a>　·　<a href="#start">Quick start / 快速开始</a>　·　<a href="#screens">Screenshots / 截图</a>　·　<a href="#verification">SHA-256</a></p>
 
 Print checks from any Philippine bank offline. Enter a payee, issue date and peso amount to preview the cheque with the amount in English words. Standard requires no account.
 
@@ -126,7 +126,7 @@ Select your bank and preview the cheque before printing. Check alignment again w
 | Step | English | 简体中文 |
 |---|---|---|
 | 01 | [Choose an edition](#downloads) and get its installer | [选择版本](#downloads)并获取安装包 |
-| 02 | [Verify the SHA-256 checksum](#verification) | [校验文件完整性](#verification) |
+| 02 | [SHA-256](#verification) | [安装包哈希值](#verification) |
 | 03 | Install ChequePrintPH | 安装软件 |
 | 04 | Select your bank, printer and paper size | 选择银行、打印机和纸张大小 |
 | 05 | Test on plain paper | 使用普通纸试打 |
@@ -167,43 +167,9 @@ Select your bank and preview the cheque before printing. Check alignment again w
 <br>
 
 <a name="verification"></a>
-## File Verification ｜ 文件校验
+## SHA-256 ｜ 安装包哈希值
 
-<details>
-<summary>Show verification commands / 展开校验命令</summary>
-
-
-Open PowerShell in the folder containing the installer. Run **only the command for your edition**. Compare all 64 characters of the hash. Uppercase and lowercase letters are equivalent.
-
-在安装包所在文件夹打开 PowerShell，**只运行对应版本的命令**。请核对全部 64 位字符，字母大小写不影响结果。
-
-### 🟢 Standard V1.8.6 ｜ 标准版
-
-```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.8.6.exe" -Algorithm SHA256).Hash
-```
-
-> [!IMPORTANT]
-> Compare with the [Standard SHA-256](#checksum). **If it differs, do not run the Standard installer.**
->
-> 请核对[标准版 SHA-256](#checksum)。**如不一致，请勿运行标准版安装包。**
-
----
-
-### 🔵 Pro V2.8.5 ｜ 专业版
-
-```powershell
-(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-Setup-V2.8.5.exe" -Algorithm SHA256).Hash
-```
-
-> [!IMPORTANT]
-> Compare with the [Pro SHA-256](#pro-checksum). **If it differs, do not run the Pro installer.**
->
-> 请核对[专业版 SHA-256](#pro-checksum)。**如不一致，请勿运行专业版安装包。**
-
-<br>
-
-</details>
+[Standard / 标准版](#checksum) · [Pro / 专业版](#pro-checksum)
 
 <a name="installation"></a>
 ## Windows Security Notice ｜ Windows 安全提示
