@@ -18,6 +18,8 @@
     copy.textContent = zh ? '复制' : 'Copy';
     const status = document.createElement('span');
     status.setAttribute('role','status');
+    const note = source.parentElement.querySelector('.checksum-note');
+    if (note) panel.append(note.cloneNode(true));
     panel.append(code, copy, status);
 
     const toggle = document.createElement('button');

@@ -80,3 +80,4 @@ header .locale95#chatLang summary{font-size:12px;gap:4px;padding:5px 8px;backgro
 @media(max-width:355px){#chatLang summary svg{display:none}.locale95 summary{padding:6px 9px;font-size:13px}}
 @media(max-width:315px){.locale95 summary svg{display:none}}
 header.wrap .brand{white-space:nowrap}@media(max-width:360px){header.wrap .brand{font-size:16px;gap:5px}}@media(max-width:900px){header.wrap nav{display:none}}
+#verify .checksum-note,#verify-pro .checksum-note,#editions .checksum-note{color:#53646c;font:400 14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;margin:12px 0;max-width:none}
