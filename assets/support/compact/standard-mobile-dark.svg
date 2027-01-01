@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="149" viewBox="0 0 288 149" role="img" aria-label="Contact us / 联系客服 — Standard is free. Considering Pro? We recommend messaging us before you apply. 标准版可免费下载。打算升级到 Pro？建议申请前先私信我们。">
+<title>Contact us / 联系客服 — Standard is free. Considering Pro? We recommend messaging us before you apply. 标准版可免费下载。打算升级到 Pro？建议申请前先私信我们。</title>
+<g id="button" transform="translate(0 0)">
+<rect x=".5" y=".5" width="211" height="39" rx="19.5" fill="#E3FAF0" stroke="#9AD6C5"/>
+<g transform="translate(7 6) scale(.2916666667)"><circle cx="48" cy="48" r="48" fill="#105C53"/>
+<circle cx="48" cy="48" r="44.5" fill="none" stroke="#D4FFEC" stroke-width="2"/>
+<path fill="#D4FFEC" fill-rule="evenodd" d="M23 67l10-14C13 55 12 27 32 27c14 0 20 13 12 25L34 67zm9-31a5 5 0 1 0 0 10 5 5 0 1 0 0-10M51 28h25v9H60l-.5 5C82 36 85 68 63 68c-7 0-12-3-15-8l8-5c4 7 12 5 12 0 0-5-6-7-10-3l-8-3z"/>
+</g>
+<g fill="#124F45" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-weight="600" font-size="14">
+<text x="42" y="25">Contact us</text><text x="120" y="25" fill="#599184" font-weight="400">/</text><text x="130" y="25">联系客服</text></g>
+<path d="M193 24l8-8m-8 0h8v8" fill="none" stroke="#124F45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="note" transform="translate(0 44)">
+<g transform="translate(0 3.7)" fill="none" stroke="#89e5c6">
+    <circle cx="8" cy="8" r="7.1" stroke-width="0.9"/>
+    <circle cx="8" cy="4.7" r=".76" fill="#89e5c6" stroke="none"/>
+    <path d="M8 7.45v4" stroke-width="1.15" stroke-linecap="round"/>
+  </g>
+  <g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" font-size="13.6" fill="#c3cdd7">
+    <text x="24" y="16.5">Standard is free. Considering Pro?</text>
+    <text x="24" y="36.9">We recommend messaging us</text>
+    <text x="24" y="57.3">before you apply.</text>
+    <text x="24" y="77.7">标准版可免费下载。打算升级到 Pro？</text>
+    <text x="24" y="98.1">建议申请前先私信我们。</text>
+  </g>
+</g>
+</svg>
