@@ -6,7 +6,6 @@
  container.id='nf95-support'
  const root=container.attachShadow({mode:'closed'})
  root.innerHTML=`<style>
- :host{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:10000}
  button{display:flex;align-items:center;gap:8px;background:#f5fffb;border:1px solid #a7d9cb;color:#114e44;padding:7px 16px 7px 7px;border-radius:40px;box-shadow:0 5px 20px #114e442b;font:bold 14px system-ui;cursor:pointer}
  button:hover{background:#dcf7ee;border-color:#6ebba7}button:focus-visible{outline:3px solid #21816f;outline-offset:2px} svg{width:34px;height:34px}button[hidden]{display:none}
  iframe{display:block;border:0;border-radius:18px;box-shadow:0 8px 40px #10483930,0 0 0 1px #cde4db;width:min(366px,calc(100vw - 32px));height:min(570px,calc(100dvh - 48px));background:white}
@@ -15,6 +14,16 @@
  @keyframes nf95breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #c8213830}50%{transform:scale(1.07);box-shadow:0 0 0 5px #c8213808}}
  @media(prefers-reduced-motion:no-preference){.unread:not([hidden]){animation:nf95breathe 2.6s ease-in-out infinite}}
  iframe[hidden]{display:none}
+ :host{position:fixed;left:0;top:0;width:max-content;height:max-content;z-index:10000;--safe-bottom:env(safe-area-inset-bottom,0px)}
+ button{user-select:none;touch-action:none;cursor:grab;transition:transform 150ms,box-shadow 150ms;-webkit-tap-highlight-color:transparent}
+ button:focus:not(:focus-visible){outline:none}
+ button:focus-visible{outline:2px solid #21816f;outline-offset:3px}
+ @media(hover:hover){button:hover{transform:scale(1.035);box-shadow:0 7px 25px #114e443d}}
+ button.drag{cursor:grabbing;transform:scale(1.03)}
+ section,iframe{position:fixed;box-sizing:border-box}
+ section{max-width:calc(100vw - 32px)}
+ iframe{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px)}
+ @media(prefers-reduced-motion:reduce){button{transition:none}}
  </style><button type="button"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
 <title>NineFiveLabs</title>
 <circle cx="48" cy="48" r="48" fill="#105C53"/>
@@ -54,13 +63,89 @@
  }
  window.addEventListener('storage',e=>{if(e.key===flag||!e.key)syncFlag()})
  document.addEventListener('visibilitychange',monitor)
- window.addEventListener('pageshow',syncFlag)
+ window.addEventListener('pageshow',()=>{syncFlag();layout()})
  const reset=()=>{if(location.hash==='#support')history.replaceState(null,'',location.pathname+location.search)}
- b.onclick=async()=>{
+ // Keep the launcher and open panel inside the visible viewport.
+ const footer=document.querySelector('footer.wrap')
+ const clamp=(n,max)=>Math.min(Math.max(12,max),Math.max(12,n))
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+ let point=null,drag=null,suppressUntil=0,closing=false,bw=140,bh=50,anchor
+ function layout(){
+  const vw=document.documentElement.clientWidth,vh=window.innerHeight
+  const safe=parseFloat(getComputedStyle(container).getPropertyValue('--safe-bottom'))||0
+  if(!b.hidden){bw=b.offsetWidth||bw;bh=b.offsetHeight||bh}
+  const mx=vw-bw-12,my=vh-bh-12-safe
+  const gap=Math.max(96,Math.ceil(footer?.offsetHeight||0)+14,safe+16)
+  const left=clamp(point?point.x:vw-bw-16,mx)
+  const top=clamp(point?point.y:vh-bh-gap,my)
+  anchor={x:left,y:top}
+  container.style.left=left+'px';container.style.top=top+'px'
+  if(!note.hidden){
+   note.style.left=clamp(left+bw-note.offsetWidth,vw-note.offsetWidth-12)+'px'
+   note.style.top=clamp(top>=note.offsetHeight+24?top-note.offsetHeight-12:top+bh+12,vh-note.offsetHeight-safe-12)+'px'
+  }
+  if(frame){
+   const w=frame.offsetWidth,h=frame.offsetHeight
+   const x=clamp(point?(left+bw/2<vw/2?left:left+bw-w):vw-w-16,vw-w-12)
+   const y=clamp(point?(top+bh/2<vh/2?top:top+bh-h):vh-h-16-safe,vh-h-safe-12)
+   frame.style.left=x+'px';frame.style.top=y+'px'
+   frame.style.transformOrigin=Math.max(0,Math.min(w,left+bw/2-x))+'px '+Math.max(0,Math.min(h,top+bh/2-y))+'px'
+  }
+ }
+ function move(x,y){point={x,y};layout();point=anchor}
+ b.title=cn?'点击咨询 · 拖动调整位置 · 方向键移动 · Home 复位':'Click for support · Drag or use arrow keys to move · Home to reset'
+ b.addEventListener('pointerdown',e=>{
+  if(drag||loading||e.button!==0||e.isPrimary===false)return
+  suppressUntil=0
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,start:anchor,moved:false}
+  b.setPointerCapture(e.pointerId)
+ })
+ b.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy
+  if(!drag.moved&&Math.hypot(dx,dy)<6)return
+  drag.moved=true;b.classList.add('drag')
+  move(drag.start.x+dx,drag.start.y+dy)
+ })
+ function finish(e){
+  if(!drag||drag.id!==e.pointerId)return
+  if(drag.moved)suppressUntil=Date.now()+500
+  drag=null;b.classList.remove('drag')
+ }
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,finish)
+ b.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(e.key==='Home'){e.preventDefault();point=null;layout()}
+  else if(delta){e.preventDefault();const step=e.shiftKey?4:20;move(anchor.x+delta[0]*step,anchor.y+delta[1]*step)}
+ })
+ window.addEventListener('resize',layout)
+ if(footer&&window.ResizeObserver)new ResizeObserver(layout).observe(footer)
+ const closed={opacity:0,transform:'translateY(10px) scale(.94)'}
+ const open={opacity:1,transform:'translateY(0) scale(1)'}
+ function animatePanel(el,hide){
+  if(reduced()||!el.animate)return
+  return el.animate(hide?[open,closed]:[closed,open],{duration:hide?160:220,easing:hide?'ease-in':'cubic-bezier(.2,.8,.2,1)',fill:'both'})
+ }
+ function minimize(){
+  if(closing||!frame)return
+  closing=true
+  const el=frame
+  const done=()=>{
+   if(el!==frame)return
+   el.remove();frame=null;closing=false;b.hidden=false;reset();layout();b.focus({preventScroll:true});monitor()
+  }
+  el.style.pointerEvents='none'
+  const anim=animatePanel(el,true)
+  if(anim)anim.finished.then(done,done);else done()
+ }
+ b.onclick=async e=>{
+  if(e?.detail&&Date.now()<suppressUntil)return
+  if(frame||drag?.moved)return
   if(loading)return
-  if(!note.hidden){note.hidden=true;caption.textContent=label;reset();return}
+  if(!note.hidden){note.hidden=true;caption.textContent=label;reset();layout();return}
   loading=true
-  note.hidden=false;note.textContent=cn?'正在连接客服…':'Connecting to support…'
+  note.hidden=false;note.textContent=cn?'正在连接客服…':'Connecting to support…';layout()
   try{
    const r=await fetch(origin+'/status',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
    if(!r.ok)throw Error()
@@ -69,11 +154,11 @@
    note.hidden=true
   }catch{
    note.textContent=cn?'私密咨询暂未开放或连接中断。尚未发送消息，请稍后重试。请勿在公开的 GitHub Issues 留下个人信息。':'Private support is currently unavailable. Nothing was sent. Please try again later. Keep personal information out of public GitHub issues.'
-   caption.textContent=cn?'关闭':'Close';return
+   caption.textContent=cn?'关闭':'Close';layout();return
   }finally{loading=false}
   if(frame)return
   frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer'
-  frame.src=origin+'/#lang='+(cn?'zh':'en');monitor();root.append(frame);b.hidden=true
+  frame.src=origin+'/#lang='+(cn?'zh':'en');monitor();root.append(frame);b.hidden=true;layout();animatePanel(frame,false)
  }
  window.addEventListener('message',e=>{
   if(e.origin!==origin)return
@@ -86,10 +171,10 @@
    paint(room?count:0);monitor();return
   }
   if(frame&&e.origin===origin&&e.source===frame.contentWindow&&e.data==='nf95-close'){
-   frame.remove();frame=null;b.hidden=false;reset();b.focus();monitor()
+   minimize()
   }
  })
- document.body.append(container)
+ document.body.append(container);layout()
  const launch=()=>{if(location.hash==='#support'&&!frame&&note.hidden)b.click()}
  window.addEventListener('hashchange',launch);launch();syncFlag()
 })().catch(()=>{})
