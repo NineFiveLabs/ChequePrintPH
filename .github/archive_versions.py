@@ -86,23 +86,62 @@ def navigation(rows):
         lines.append('')
     return ('\n'.join(lines)+'\n点击版本查看历史下载次数，在 **Assets（附件）** 下点击文件名下载。\n').encode()
 
+def folder_pages(rows):
+    url='https://github.com/'+vault+'/releases'
+    docs={'README.md':navigation(rows)}
+    for title in ['Standard · 标准版','Pro · 专业版']:
+        ed=title.split()[0]
+        versions={}
+        for row in rows:
+            tag=row['tag_name']
+            m=re.fullmatch(r'(previous-txt-)?'+ed.lower()+r'-v(\d+\.\d+\.\d+)',tag)
+            if not m or row['draft'] or row['prerelease']:continue
+            label='旧版 SHA-256 TXT' if m[1] else '完整发行文件'
+            versions.setdefault(m[2],[]).append((not m[1],label,tag,row))
+        links=[]
+        for version in sorted(versions,key=lambda v:tuple(map(int,v.split('.'))),reverse=True):
+            lines=[f'# ChequePrintPH {ed} V{version}']
+            for _,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
+                links.append(f'- [V{version} · {label}]({url}/tag/{tag})')
+                lines.extend(['',f'[{label} · 打开原生 Release]({url}/tag/{tag})',''])
+                for asset in row['assets']:
+                    name=asset['name']
+                    check(re.fullmatch(r'[\w.-]+\.(exe|txt)',name,re.ASCII))
+                    counts=[]
+                    for line in row.get('body','').splitlines():
+                        fields=[s.strip() for s in line.strip('|').split('|')]
+                        if len(fields)==3 and fields[0]==name and fields[1].isdigit():
+                            counts.append(fields[2]+' '+fields[1]+' 次')
+                        elif len(fields)==4 and fields[1]==name and fields[3].isdigit():
+                            source='授权下载页' if fields[0].endswith('Downloads') else ('管理仓库' if fields[0].endswith('-Pro') else '公开下载页')
+                            counts.append(source+' '+fields[3]+' 次')
+                    lines.append(f'- [下载 {name}]({url}/download/{tag}/{name}) · '+str(asset.get('size','—'))+' B  ')
+                    if counts:lines.append('  归档前下载次数 · '+'，'.join(counts)+'  ')
+                    lines.append('  SHA-256 `'+asset.get('digest','').removeprefix('sha256:')+'`')
+            docs[f'{ed}/V{version}/README.md']=('\n'.join(lines)+'\n').encode()
+        if links:docs[ed+'/README.md']=('# '+title+'\n\n'+'\n'.join(links)+'\n').encode()
+    return docs
+
 def save(items):
     guard()
     head=api(vault,'/git/ref/heads/main')['object']['sha']
     paths=tree(head)
-    b=navigation(listing(vault))
+    docs=folder_pages(listing(vault))
     for prefix,files,r,repo in items:
-        check(('/tag/'+r['tag_name']+')').encode() in b)
-    path='README.md'
-    if paths.get(path)==blobid(b):return
-    if path in paths:
-        old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content'])
-        check(old.startswith('# ChequePrintPH · 私有档案库'.encode()))
-        check(all(link in b for link in re.findall(rb'/releases/tag/[^)]+\)',old)))
-    sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
-    check(sha==blobid(b))
-    wanted={path:sha}
-    entries=[dict(path=path,mode='100644',type='blob',sha=sha)]
+        check(('/tag/'+r['tag_name']+')').encode() in docs[prefix+'README.md'])
+    wanted={}
+    entries=[]
+    for path,b in docs.items():
+        wanted[path]=blobid(b)
+        if paths.get(path)==wanted[path]:continue
+        if path in paths:
+            old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content'])
+            check(old.startswith(b'# '))
+            check(all(link in b for link in re.findall(rb'/releases/tag/[^)]+\)',old)))
+        sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
+        check(sha==wanted[path])
+        entries.append(dict(path=path,mode='100644',type='blob',sha=sha))
+    if not entries:return
     base=api(vault,'/git/commits/'+head)['tree']['sha']
     t=api(vault,'/git/trees','POST',dict(base_tree=base,tree=entries))['sha']
     c=api(vault,'/git/commits','POST',dict(tree=t,parents=[head],message='Index verified private Releases [skip ci]'))['sha']

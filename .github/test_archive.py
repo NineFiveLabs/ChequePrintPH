@@ -60,7 +60,7 @@ def exercise(pro):
     assets[1]=b'bad';blocked();assets[1]=b'test'
     assert not files and not hidden
     a.run(edition)
-    assert len(files)==1 and all(k.endswith("README.md") for k in files) and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
+    assert len(files)==3 and all(k.endswith("README.md") for k in files) and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
     view=base64.b64decode(blobs[files['README.md']]['content']).decode()
     assert 'Assets' in view and '/releases/tag/'+edition.lower()+'-v9.0.1)' in view
     a.run(edition)
@@ -69,8 +69,10 @@ def exercise(pro):
     if pro:assert releases[0]['body'].count('管理仓库')==2
     releases[0]['assets'][0]['digest']='bad'
     hidden.clear();blocked();assert not hidden
-    assert set(files)=={'README.md'}
+    assert set(files)=={'README.md',edition+'/README.md',edition+'/V9.0.1/README.md'}
     txt=dict(tag_name='previous-txt-'+edition.lower()+'-v9.0.1',draft=False,prerelease=False)
+    txt['assets']=[dict(name='SHA256.V9.0.1.txt')]
+    assert a.folder_pages(releases+[txt])[edition+'/V9.0.1/README.md'].count(b'/tag/')==2
     assert a.navigation(releases+[txt]).decode().count('/tag/')==2
     print('PASS',edition,'counts, hashes, conflict, access, retire guard')
 exercise(False)
