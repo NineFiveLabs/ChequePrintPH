@@ -49,7 +49,9 @@ def exercise(pro):
     assets[1]=b'bad';blocked();assets[1]=b'test'
     assert not files and not hidden
     a.run(edition)
-    assert len(files)==10 and hidden==([1] if pro else [])
+    assert len(files)==6 and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
+    view=base64.b64decode(blobs[files[edition+'/V9.0.1/README.md']]['content']).decode()
+    assert 'Assets' in view and '|12|' in view and 'SHA-256' in view and 'Setup-V9.0.1.exe' in view
     a.run(edition)
     csv=base64.b64decode(blobs[files[edition+'/V9.0.1/Downloads.csv']]['content'])
     assert len(csv.splitlines())==(5 if pro else 9)

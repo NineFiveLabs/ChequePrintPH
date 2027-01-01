@@ -83,6 +83,20 @@ def tree(ref):
 
 def blobid(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 
+def overview(prefix,files,r,when):
+    edition,v=prefix.rstrip('/').split('/')
+    counts={x['name']:x['download_count'] for x in r['assets']}
+    lines=[f'# ChequePrintPH {edition} {v}', '', '## Assets · 发行文件', '',
+           '|文件|SHA-256（前 12 位）|下载次数|大小|','|---|---|---:|---:|']
+    hashes=[]
+    for name,b in sorted(files.items()):
+        digest=hashlib.sha256(b).hexdigest()
+        size=f'{len(b)/1024:g} KiB' if len(b)>=1024 else f'{len(b)} B'
+        lines.append(f"|[{name}](./{name})|\u0060{digest[:12]}…\u0060|{counts.get(name,'—')}|{size}|")
+        hashes.append(digest+'  '+name)
+    lines+=['',f'原下载页累计次数 · {when} · [历史快照](Downloads.csv)','','— 表示原下载页未提供该文件。','','<details><summary>完整 SHA-256</summary>','','~~~text',*hashes,'~~~','','</details>','']
+    return '\n'.join(lines).encode()
+
 def save(items):
     guard()
     head=api(vault,'/git/ref/heads/main')['object']['sha']
@@ -92,11 +106,11 @@ def save(items):
     for prefix,files,r,repo in items:
         path=prefix+'Downloads.csv'
         old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content']) if path in paths else b''
-        for name,b in {**files,'Downloads.csv':csvdata(old,r,repo)}.items():
+        for name,b in {**files,'README.md':overview(prefix,files,r,datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')),'Downloads.csv':csvdata(old,r,repo)}.items():
             p=prefix+name
             wanted[p]=blobid(b)
             if paths.get(p)==wanted[p]:continue
-            check(p==path or p not in paths)
+            check(name in ('Downloads.csv','README.md') or p not in paths)
             sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
             check(sha==wanted[p])
             entries.append(dict(path=p,mode='100644',type='blob',sha=sha))
@@ -115,9 +129,12 @@ def run(edition):
     check(os.environ['GITHUB_REPOSITORY'].lower()==(management if pro else standard).lower())
     rows=stable(listing(repo),edition)
     check(rows)
+    if len(rows)==1:
+        print('No superseded release to archive')
+        return
     sources={s['tag_name']:s for s in listing(management)} if pro else {}
     items=[]
-    for r in rows:
+    for r in rows[1:]:
         prefix,files=collect(r,edition,sources[r['tag_name']] if pro else r)
         items.append((prefix,files,r,repo))
     save(items)
