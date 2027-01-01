@@ -8,12 +8,12 @@ Only the latest verified installers are distributed. Earlier changes are listed 
 ## Standard V1.8.6
 
 ### English
-- The home screen shows daily and monthly balances only when print limits are enabled. Each balance turns orange when less than 20% remains.
-- If a print job exceeds a limit, the dialog shows how many cheques you requested, how many you can still print and when the limit resets. You can also learn about Pro or contact support.
+- Improved the home screen layout and made print notifications easier to read.
+- Added “Learn about Pro” and “Contact us” links to the print notification dialog.
 
 ### 简体中文
-- 仅在启用打印限制时显示每日和每月剩余额度。任一额度低于 20% 时，对应数字会变为橙色。
-- 超限提示会列出本次打印张数、剩余额度和重置时间，并提供“了解专业版”和“联系客服”入口。
+- 优化首页排版，让打印提示更清晰。
+- 在打印提示窗口中新增“了解专业版”和“联系客服”入口。
 
 <a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/standard-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/standard-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/standard-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/support/compact/standard.svg" alt="Contact us / 联系客服 — Standard is free. Considering Pro? We recommend messaging us before you apply. 标准版可免费下载。打算升级到 Pro？建议申请前先私信我们。"></picture></a>
 
