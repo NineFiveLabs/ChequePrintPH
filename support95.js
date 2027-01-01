@@ -89,7 +89,9 @@
    const x=clamp(point?(left+bw/2<vw/2?left:left+bw-w):vw-w-16,vw-w-12)
    const y=clamp(point?(top+bh/2<vh/2?top:top+bh-h):vh-h-16-safe,vh-h-safe-12)
    frame.style.left=x+'px';frame.style.top=y+'px'
-   frame.style.transformOrigin=Math.max(0,Math.min(w,left+bw/2-x))+'px '+Math.max(0,Math.min(h,top+bh/2-y))+'px'
+   const ox=left+bw/2-x,oy=top+bh/2-y
+   frame.style.transformOrigin=ox+'px '+oy+'px'
+   return {w,h,bw,bh,ox,oy}
   }
  }
  function move(x,y){point={x,y};layout();point=anchor}
@@ -121,19 +123,56 @@
  })
  window.addEventListener('resize',layout)
  if(footer&&window.ResizeObserver)new ResizeObserver(layout).observe(footer)
- const closed={opacity:0,transform:'translateY(10px) scale(.94)'}
- const open={opacity:1,transform:'translateY(0) scale(1)'}
- function animatePanel(el,hide){
-  if(reduced()||!el.animate)return
-  return el.animate(hide?[open,closed]:[closed,open],{duration:hide?160:220,easing:hide?'ease-in':'cubic-bezier(.2,.8,.2,1)',fill:'both'})
+ // Use the launcher's actual center, including after dragging or resizing.
+ function panelKeys(g){
+ const {w,h,bw,bh,ox,oy}=g
+
+ const dy=oy<h/2?-20:20
+ const r=bh/2/.88,l=bw/2/.88,c=oy-dy/.88
+ const crop='inset('+(c-r)+'px '+(w-ox-l)+'px '+(h-c-r)+'px '+(ox-l)+'px round 28px)'
+ return [{opacity:.12,transform:'translateY('+dy+'px) scale(.88)',clipPath:crop},
+ {opacity:1,transform:'translateY(0px) scale(1)',clipPath:'inset(0px 0px 0px 0px round 18px)'}]
+}
+ let motion=null
+ function stopMotion(){
+  const previous=motion
+  motion=null
+  if(previous){previous.panel.cancel();previous.launcher.cancel()}
  }
+ function animatePanel(el,hide){
+  stopMotion()
+  if(reduced()||!el.animate||!b.animate)return
+  b.hidden=false;b.inert=true;b.style.pointerEvents='none'
+  const keys=panelKeys(layout())
+  if(hide)keys.reverse()
+  const duration=hide?240:300
+  const easing=hide?'cubic-bezier(.45,0,.7,1)':'cubic-bezier(.22,.72,.2,1)'
+  const launcher=b.animate(hide?[{opacity:0},{opacity:0,offset:.65},{opacity:1}]:[{opacity:1},{opacity:0,offset:.32},{opacity:0}],{duration,fill:'both'})
+  const panel=el.animate(keys,{duration,easing,fill:'both'})
+  motion={panel,launcher}
+  return panel
+ }
+ function reveal(el){
+  if(frame!==el||closing||el.style.visibility!=='hidden')return
+  clearTimeout(revealTimer)
+  note.hidden=true;el.style.visibility='visible';b.hidden=true;layout()
+  const anim=animatePanel(el,false)
+  if(!anim)return
+  const done=()=>{
+   if(motion?.panel!==anim||closing)return
+   b.hidden=true;stopMotion()
+  }
+  anim.finished.then(done,done)
+ }
+ let revealTimer
  function minimize(){
   if(closing||!frame)return
-  closing=true
+  closing=true;clearTimeout(revealTimer);note.hidden=true
   const el=frame
   const done=()=>{
    if(el!==frame)return
-   el.remove();frame=null;closing=false;b.hidden=false;reset();layout();b.focus({preventScroll:true});monitor()
+   stopMotion();el.remove();frame=null;closing=false
+   b.inert=false;b.style.pointerEvents='';b.hidden=false;reset();layout();b.focus({preventScroll:true});monitor()
   }
   el.style.pointerEvents='none'
   const anim=animatePanel(el,true)
@@ -158,7 +197,12 @@
   }finally{loading=false}
   if(frame)return
   frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer'
-  frame.src=origin+'/#lang='+(cn?'zh':'en');monitor();root.append(frame);b.hidden=true;layout();animatePanel(frame,false)
+  const el=frame
+  // Animate the actual chat instead of an empty frame on slower connections.
+  el.style.visibility='hidden';note.hidden=false;b.inert=true;b.style.pointerEvents='none'
+  el.addEventListener('load',()=>reveal(el),{once:true})
+  revealTimer=setTimeout(()=>reveal(el),1800)
+  el.src=origin+'/#lang='+(cn?'zh':'en');monitor();root.append(el);layout()
  }
  window.addEventListener('message',e=>{
   if(e.origin!==origin)return
