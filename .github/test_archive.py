@@ -60,20 +60,18 @@ def exercise(pro):
     assets[1]=b'bad';blocked();assets[1]=b'test'
     assert not files and not hidden
     a.run(edition)
-    assert len(files)==6 and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
-    view=base64.b64decode(blobs[files[edition+'/V9.0.1/README.md']]['content']).decode()
-    assert 'Assets' in view and '|12|' in view and 'SHA-256' in view and 'Setup-V9.0.1.exe' in view
+    assert len(files)==1 and all(k.endswith("README.md") for k in files) and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
+    view=base64.b64decode(blobs[files['README.md']]['content']).decode()
+    assert 'Assets' in view and '/releases/tag/'+edition.lower()+'-v9.0.1)' in view
     a.run(edition)
     assert len(releases)==1 and len(releases[0]['assets'])==4 and not releases[0]['draft']
     assert releases[0]['body'].count('| 12 |')==4
     if pro:assert releases[0]['body'].count('管理仓库')==2
     releases[0]['assets'][0]['digest']='bad'
     hidden.clear();blocked();assert not hidden
-    releases[0]['assets'].pop()
-    csv=base64.b64decode(blobs[files[edition+'/V9.0.1/Downloads.csv']]['content'])
-    assert len(csv.splitlines())==(7 if pro else 13)
-    files[edition+'/V9.0.1/'+src[0]['assets'][0]['name']]='conflict'
-    hidden.clear();blocked();assert not hidden
+    assert set(files)=={'README.md'}
+    txt=dict(tag_name='previous-txt-'+edition.lower()+'-v9.0.1',draft=False,prerelease=False)
+    assert a.navigation(releases+[txt]).decode().count('/tag/')==2
     print('PASS',edition,'counts, hashes, conflict, access, retire guard')
 exercise(False)
 exercise(True)

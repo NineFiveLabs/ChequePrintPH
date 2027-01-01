@@ -56,21 +56,6 @@ def collect(r,edition,source):
     check(hashlib.sha256(files[exe]).hexdigest() in files[sha].decode('utf-8-sig').lower())
     return edition+'/V'+version+'/',files
 
-def csvdata(old,r,repo):
-    stream=io.StringIO()
-    writer=csv.writer(stream)
-    fields=['SnapshotUTC','Asset','Bytes','Downloads','Digest','AssetID','Source']
-    if old:
-        rows=list(csv.reader(io.StringIO(old.decode('utf-8-sig'))))
-        check(rows[0]==fields)
-        writer.writerows(rows)
-    else:writer.writerow(fields)
-    now=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    for a in r['assets']:
-        writer.writerow([now,a['name'],a['size'],int(a['download_count']),a['digest'],a['id'],
-            'https://api.github.com/repos/'+repo+'/releases/tags/'+r['tag_name']])
-    return stream.getvalue().encode('utf-8-sig')
-
 def guard():
     m=api(vault)
     check(m['id']==1520438616 and m['private'] and m['visibility']=='private' and not m['fork'] and m['default_branch']=='main')
@@ -83,40 +68,44 @@ def tree(ref):
 
 def blobid(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 
-def overview(prefix,files,r,when):
-    edition,v=prefix.rstrip('/').split('/')
-    counts={x['name']:x['download_count'] for x in r['assets']}
-    lines=[f'# ChequePrintPH {edition} {v}', '', '## Assets · 发行文件', '',
-           '|文件|SHA-256（前 12 位）|下载次数|大小|','|---|---|---:|---:|']
-    hashes=[]
-    for name,b in sorted(files.items()):
-        digest=hashlib.sha256(b).hexdigest()
-        size=f'{len(b)/1024:g} KiB' if len(b)>=1024 else f'{len(b)} B'
-        lines.append(f"|[{name}](./{name})|\u0060{digest[:12]}…\u0060|{counts.get(name,'—')}|{size}|")
-        hashes.append(digest+'  '+name)
-    lines+=['',f'原下载页累计次数 · {when} · [历史快照](Downloads.csv)','','— 表示原下载页未提供该文件。','','<details><summary>完整 SHA-256</summary>','','~~~text',*hashes,'~~~','','</details>','']
-    return '\n'.join(lines).encode()
+def navigation(rows):
+    url='https://github.com/'+vault+'/releases'
+    lines=['# ChequePrintPH · 私有档案库','','[全部归档 · Releases]('+url+')','']
+    for title in ['Standard · 标准版','Pro · 专业版']:
+        edition=title.split()[0].lower()
+        lines.extend(['## '+title,''])
+        links=[]
+        for r in rows:
+            tag=r['tag_name']
+            match=re.fullmatch(r'(previous-txt-)?'+edition+r'-v(\d+\.\d+\.\d+)',tag)
+            if not match or r['draft'] or r['prerelease']:continue
+            v=match[2]
+            name='旧版 SHA-256 TXT' if match[1] else '完整发行文件'
+            links.append((tuple(map(int,v.split('.'))),not match[1],f'- [V{v} · {name}]({url}/tag/{tag})'))
+        lines.extend(x[2] for x in sorted(links,reverse=True))
+        lines.append('')
+    return ('\n'.join(lines)+'\n点击版本查看历史下载次数，在 **Assets（附件）** 下点击文件名下载。\n').encode()
 
 def save(items):
     guard()
     head=api(vault,'/git/ref/heads/main')['object']['sha']
     paths=tree(head)
-    entries=[]
-    wanted={}
+    b=navigation(listing(vault))
     for prefix,files,r,repo in items:
-        path=prefix+'Downloads.csv'
-        old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content']) if path in paths else b''
-        for name,b in {**files,'README.md':overview(prefix,files,r,datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')),'Downloads.csv':csvdata(old,r,repo)}.items():
-            p=prefix+name
-            wanted[p]=blobid(b)
-            if paths.get(p)==wanted[p]:continue
-            check(name in ('Downloads.csv','README.md') or p not in paths)
-            sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
-            check(sha==wanted[p])
-            entries.append(dict(path=p,mode='100644',type='blob',sha=sha))
+        check(('/tag/'+r['tag_name']+')').encode() in b)
+    path='README.md'
+    if paths.get(path)==blobid(b):return
+    if path in paths:
+        old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content'])
+        check(old.startswith('# ChequePrintPH · 私有档案库'.encode()))
+        check(all(link in b for link in re.findall(rb'/releases/tag/[^)]+\)',old)))
+    sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
+    check(sha==blobid(b))
+    wanted={path:sha}
+    entries=[dict(path=path,mode='100644',type='blob',sha=sha)]
     base=api(vault,'/git/commits/'+head)['tree']['sha']
     t=api(vault,'/git/trees','POST',dict(base_tree=base,tree=entries))['sha']
-    c=api(vault,'/git/commits','POST',dict(tree=t,parents=[head],message='Archive verified release files and per-asset counts'))['sha']
+    c=api(vault,'/git/commits','POST',dict(tree=t,parents=[head],message='Index verified private Releases [skip ci]'))['sha']
     api(vault,'/git/refs/heads/main','PATCH',dict(sha=c,force=False))
     after=tree('main')
     check(all(after.get(p)==sha for p,sha in wanted.items()))
@@ -192,8 +181,8 @@ def run(edition):
             item['_notes']=sources[r['tag_name']]['body'].strip()
             item['_extra']=sources[r['tag_name']]['assets']
         items.append((prefix,files,item,repo))
-    save(items)
     for item in items:native(*item)
+    save(items)
     if not pro:
         plan=json.load(open(sys.argv[2],encoding='utf-8'))
         p=next((p for p in plan['plans'] if p['edition']=='standard'),None)
