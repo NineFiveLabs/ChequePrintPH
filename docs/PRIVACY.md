@@ -16,6 +16,36 @@ Pro requests use GitHub sign-in through Cloudflare Workers. The private review r
 
 Pro 申请通过 Cloudflare Workers 使用 GitHub 登录。私密审核记录包括 GitHub 用户名、账号 ID、申请及授权历史，用于审核、核对和撤销权限。申请人可查询自己的记录。撤销授权不会自动删除审核记录或已下载的文件。申请无需提供支票图片或银行资料。
 
-Do not post personal information in public issues. For a private records enquiry, use your existing private contact with the publisher if available.
+## Private support · 私密客服
 
-请勿在公开 Issue 中发布个人资料。涉及个人记录的咨询，如已有与发布者的私密沟通渠道，请沿用该渠道。
+[Open support](https://ninefivelabs.github.io/ChequePrintPH/#support) · [打开客服](https://ninefivelabs.github.io/ChequePrintPH/zh/#support)
+
+### Access and chat history · 身份与聊天记录
+
+You can chat as a guest without providing an email address. A guest chat code gives access to the conversation and any unexpired files. Keep it private. Your browser stores the session or chat code, language and read status so it can reopen the conversation and show unread replies. Clearing site data can remove that access. Save your guest code first if you want to return.
+
+游客无需提供邮箱即可咨询。持有聊天码的人可以查看对应会话及未过期的附件，请勿分享。浏览器会保存会话凭据或聊天码、语言和已读状态，用于恢复聊天和显示未读提醒。清除网站数据可能导致无法返回原会话。如需保留，请先保存游客聊天码。
+
+GitHub sign-in is optional. We use your GitHub account ID to recognize your conversation and include your GitHub username in support notifications when you send a signed-in message. Email verification sign-in has been retired. If you still have an active email session, use **Chat code → Get recovery code** before signing out or letting the session expire.
+
+GitHub 登录为可选项。我们使用 GitHub 账号 ID 识别会话，登录后发消息时，客服通知中会包含你的 GitHub 用户名。邮箱验证码登录已停用。若旧邮箱会话仍有效，请在退出或过期前选择 **会话码 → 生成恢复码**，并妥善保存。
+
+### Messages and files · 消息与附件
+
+Cloudflare Workers handles requests. We use Cloudflare D1 for chat and session records and Workers KV for files. We use a daily identifier derived from the connection IP address to limit abuse. Messages, attachments, interface language and sign-in method pass through a Google Apps Script and Gmail relay to the support mailbox in Outlook. Staff replies and supported attachments return to the chat through this relay.
+
+客服请求由 Cloudflare Workers 处理。聊天及会话记录存放在 Cloudflare D1，附件存放在 Workers KV。系统使用根据连接 IP 地址生成的每日标识限制滥用。消息、附件、界面语言及登录方式经 Google Apps Script 和 Gmail 中转至 Outlook 客服邮箱，客服回复及支持的附件也通过该渠道返回聊天窗口。
+
+- Chat history is available for up to **30 days**. Sign-in sessions also last up to **30 days**. Expired records are cleared during scheduled synchronization.
+- Each message can include one JPG, PNG, WebP or PDF up to **2 MB** (2,000,000 bytes). Images load for thumbnail display when in view. Chat files expire **7 days after upload**. The accompanying text can remain until its own expiry.
+- Email copies, including attachments, are stored separately. Chat expiry does not delete those copies or files saved on a device.
+
+- 聊天记录最多可查看 **30 天**，登录会话有效期也最长为 **30 天**。系统在定时同步时清理过期记录。
+- 每条消息可附一个 JPG、PNG、WebP 或 PDF 文件，最大 **2 MB**（2,000,000 字节）。图片进入可视区域时会加载缩略图。聊天附件在上传 **7 天后**过期，随附文字可保留至自身到期。
+- 邮件及其中的附件副本单独保存。聊天记录或附件到期不会删除邮件副本或已下载到设备的文件。
+
+### What to share · 提交资料前
+
+Use sample data. Cover private details in screenshots and check file metadata before sending. Do not send real cheques, bank details, payee lists, passwords, verification or activation codes, license files or chat codes. For questions about your data, use the private support link above. GitHub Issues are public.
+
+请使用示例数据，发送前遮挡截图中的个人信息并检查文件元数据。请勿发送真实支票、银行资料、收款人名单、密码、验证码、激活码、授权文件或聊天码。如需咨询个人资料的处理，请使用上方私密客服入口。GitHub Issues 是公开的。
