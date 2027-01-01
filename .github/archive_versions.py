@@ -103,21 +103,7 @@ def folder_pages(rows):
             lines=[f'# ChequePrintPH {ed} V{version}']
             for _,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
                 links.append(f'- [V{version} · {label}]({url}/tag/{tag})')
-                lines.extend(['',f'[{label} · 打开原生 Release]({url}/tag/{tag})',''])
-                for asset in row['assets']:
-                    name=asset['name']
-                    check(re.fullmatch(r'[\w.-]+\.(exe|txt)',name,re.ASCII))
-                    counts=[]
-                    for line in row.get('body','').splitlines():
-                        fields=[s.strip() for s in line.strip('|').split('|')]
-                        if len(fields)==3 and fields[0]==name and fields[1].isdigit():
-                            counts.append(fields[2]+' '+fields[1]+' 次')
-                        elif len(fields)==4 and fields[1]==name and fields[3].isdigit():
-                            source='授权下载页' if fields[0].endswith('Downloads') else ('管理仓库' if fields[0].endswith('-Pro') else '公开下载页')
-                            counts.append(source+' '+fields[3]+' 次')
-                    lines.append(f'- [下载 {name}]({url}/download/{tag}/{name}) · '+str(asset.get('size','—'))+' B  ')
-                    if counts:lines.append('  归档前下载次数 · '+'，'.join(counts)+'  ')
-                    lines.append('  SHA-256 `'+asset.get('digest','').removeprefix('sha256:')+'`')
+                lines.extend(['',f'## [{label} · 打开 GitHub Release ↗]({url}/tag/{tag})'])
             docs[f'{ed}/V{version}/README.md']=('\n'.join(lines)+'\n').encode()
         if links:docs[ed+'/README.md']=('# '+title+'\n\n'+'\n'.join(links)+'\n').encode()
     return docs
