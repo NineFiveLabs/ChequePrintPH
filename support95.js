@@ -8,7 +8,7 @@
  root.innerHTML=`<style>
  button{display:flex;align-items:center;gap:8px;background:#f5fffb;border:1px solid #a7d9cb;color:#114e44;padding:7px 16px 7px 7px;border-radius:40px;box-shadow:0 5px 20px #114e442b;font:bold 14px system-ui;cursor:pointer}
  button:hover{background:#dcf7ee;border-color:#6ebba7}button:focus-visible{outline:3px solid #21816f;outline-offset:2px} svg{width:34px;height:34px}button[hidden]{display:none}
- iframe{display:block;border:0;border-radius:18px;box-shadow:0 8px 40px #10483930,0 0 0 1px #cde4db;width:min(366px,calc(100vw - 32px));height:min(570px,calc(100dvh - 48px));background:white}
+ .shell{position:fixed;box-sizing:border-box;overflow:hidden;isolation:isolate;font:14px/1.5 system-ui;color:#193738;background:#f4f9f7;border:0;border-radius:18px;box-shadow:0 8px 40px #10483930,0 0 0 1px #cde4db;width:min(366px,calc(100vw - 32px));height:min(570px,calc(100dvh - 48px));}
  button{position:relative}
  .unread{position:absolute;right:-5px;top:-7px;min-width:21px;height:21px;box-sizing:border-box;padding:0 4px;border:2px solid white;border-radius:20px;color:white;background:#c82138;text-align:center;font:700 12px/17px system-ui;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px #5d102733;pointer-events:none}
  @keyframes nf95breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #c8213830}50%{transform:scale(1.07);box-shadow:0 0 0 5px #c8213808}}
@@ -20,9 +20,12 @@
  button:focus-visible{outline:2px solid #21816f;outline-offset:3px}
  @media(hover:hover){button:hover{transform:scale(1.035);box-shadow:0 7px 25px #114e443d}}
  button.drag{cursor:grabbing;transform:scale(1.03)}
- section,iframe{position:fixed;box-sizing:border-box}
- section{max-width:calc(100vw - 32px)}
- iframe{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px)}
+
+ .shell iframe{position:absolute;inset:0;width:100%;height:100%;background:white;border:0;display:block}
+ .bar{display:flex;align-items:center;background:linear-gradient(112deg,#d7f4e9,#effaf6);gap:10px;padding:14px}
+ .bar button{margin-left:auto;padding:0 9px;cursor:pointer;font:24px system-ui;box-shadow:none;background:transparent;border:none}
+ .feedback{background:white;margin:16px;padding:14px;border-radius:4px 14px 14px;overflow-wrap:anywhere}
+ .shell{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px)}
  @media(prefers-reduced-motion:reduce){button{transition:none}}
  </style><button type="button"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
 <title>NineFiveLabs</title>
@@ -33,11 +36,7 @@
  const label=/^zh/i.test(document.documentElement.lang||'')?'联系客服':'Contact us'
  const b=root.querySelector('button');const caption=document.createElement('span');caption.textContent=label;b.append(caption)
  const cn=label==='联系客服'
- const note=document.createElement('section')
- note.setAttribute('role','status')
- note.style.cssText='background:white;color:#142545;padding:15px;width:min(300px,calc(100vw - 64px));margin-bottom:10px;border-radius:14px;box-shadow:0 3px 24px #07194133;font:15px/1.55 system-ui'
- note.hidden=true;root.prepend(note)
- let frame,loading=false
+ let frame,shell,loadTimer
  const badge=document.createElement('span')
  badge.className='unread';badge.hidden=true;badge.setAttribute('aria-live','polite');badge.setAttribute('aria-atomic','true');b.append(badge)
  const flag='nf95.support.active.v1'
@@ -80,24 +79,20 @@
   const top=clamp(point?point.y:vh-bh-gap,my)
   anchor={x:left,y:top}
   container.style.left=left+'px';container.style.top=top+'px'
-  if(!note.hidden){
-   note.style.left=clamp(left+bw-note.offsetWidth,vw-note.offsetWidth-12)+'px'
-   note.style.top=clamp(top>=note.offsetHeight+24?top-note.offsetHeight-12:top+bh+12,vh-note.offsetHeight-safe-12)+'px'
-  }
-  if(frame){
-   const w=frame.offsetWidth,h=frame.offsetHeight
+  if(shell){
+   const w=shell.offsetWidth,h=shell.offsetHeight
    const x=clamp(point?(left+bw/2<vw/2?left:left+bw-w):vw-w-16,vw-w-12)
    const y=clamp(point?(top+bh/2<vh/2?top:top+bh-h):vh-h-16-safe,vh-h-safe-12)
-   frame.style.left=x+'px';frame.style.top=y+'px'
+   shell.style.left=x+'px';shell.style.top=y+'px'
    const ox=left+bw/2-x,oy=top+bh/2-y
-   frame.style.transformOrigin=ox+'px '+oy+'px'
+   shell.style.transformOrigin=ox+'px '+oy+'px'
    return {w,h,bw,bh,ox,oy}
   }
  }
  function move(x,y){point={x,y};layout();point=anchor}
  b.title=cn?'点击咨询 · 拖动调整位置 · 方向键移动 · Home 复位':'Click for support · Drag or use arrow keys to move · Home to reset'
  b.addEventListener('pointerdown',e=>{
-  if(drag||loading||e.button!==0||e.isPrimary===false)return
+  if(drag||shell||e.button!==0||e.isPrimary===false)return
   suppressUntil=0
   drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,start:anchor,moved:false}
   b.setPointerCapture(e.pointerId)
@@ -124,14 +119,9 @@
  window.addEventListener('resize',layout)
  if(footer&&window.ResizeObserver)new ResizeObserver(layout).observe(footer)
  // Use the launcher's actual center, including after dragging or resizing.
- function panelKeys(g){
- const {w,h,bw,bh,ox,oy}=g
-
- const dy=oy<h/2?-20:20
- const r=bh/2/.88,l=bw/2/.88,c=oy-dy/.88
- const crop='inset('+(c-r)+'px '+(w-ox-l)+'px '+(h-c-r)+'px '+(ox-l)+'px round 28px)'
- return [{opacity:.12,transform:'translateY('+dy+'px) scale(.88)',clipPath:crop},
- {opacity:1,transform:'translateY(0px) scale(1)',clipPath:'inset(0px 0px 0px 0px round 18px)'}]
+function newKeys({w,h,bw,bh,ox,oy}){
+ const sx=bw/w,sy=bh/h,dx=sx*(ox-w/2),dy=sy*(oy-h/2)
+ return [{opacity:.38,transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'90px / 285px'},{opacity:1,transform:'translate(0px,0px) scale(1,1)',borderRadius:'18px'}]
 }
  let motion=null
  function stopMotion(){
@@ -143,35 +133,23 @@
   stopMotion()
   if(reduced()||!el.animate||!b.animate)return
   b.hidden=false;b.inert=true;b.style.pointerEvents='none'
-  const keys=panelKeys(layout())
+  const keys=newKeys(layout())
   if(hide)keys.reverse()
-  const duration=hide?240:300
-  const easing=hide?'cubic-bezier(.45,0,.7,1)':'cubic-bezier(.22,.72,.2,1)'
+  const duration=hide?300:380
+  const easing=hide?'cubic-bezier(.45,.04,.78,.64)':'cubic-bezier(.2,.74,.26,1)'
   const launcher=b.animate(hide?[{opacity:0},{opacity:0,offset:.65},{opacity:1}]:[{opacity:1},{opacity:0,offset:.32},{opacity:0}],{duration,fill:'both'})
   const panel=el.animate(keys,{duration,easing,fill:'both'})
   motion={panel,launcher}
   return panel
  }
- function reveal(el){
-  if(frame!==el||closing||el.style.visibility!=='hidden')return
-  clearTimeout(revealTimer)
-  note.hidden=true;el.style.visibility='visible';b.hidden=true;layout()
-  const anim=animatePanel(el,false)
-  if(!anim)return
-  const done=()=>{
-   if(motion?.panel!==anim||closing)return
-   b.hidden=true;stopMotion()
-  }
-  anim.finished.then(done,done)
- }
- let revealTimer
+
  function minimize(){
-  if(closing||!frame)return
-  closing=true;clearTimeout(revealTimer);note.hidden=true
-  const el=frame
+  if(closing||!shell)return
+  closing=true;clearTimeout(loadTimer)
+  const el=shell
   const done=()=>{
-   if(el!==frame)return
-   stopMotion();el.remove();frame=null;closing=false
+   if(el!==shell)return
+   stopMotion();el.remove();shell=null;frame=null;closing=false
    b.inert=false;b.style.pointerEvents='';b.hidden=false;reset();layout();b.focus({preventScroll:true});monitor()
   }
   el.style.pointerEvents='none'
@@ -180,29 +158,44 @@
  }
  b.onclick=async e=>{
   if(e?.detail&&Date.now()<suppressUntil)return
-  if(frame||drag?.moved)return
-  if(loading)return
-  if(!note.hidden){note.hidden=true;caption.textContent=label;reset();layout();return}
-  loading=true
-  note.hidden=false;note.textContent=cn?'正在连接客服…':'Connecting to support…';layout()
+  if(shell||drag?.moved)return
+  const el=shell=document.createElement('div')
+  el.className='shell'
+  const bar=document.createElement('div'),title=document.createElement('strong'),minus=document.createElement('button'),info=document.createElement('div')
+  bar.className='bar';title.textContent=cn?'NineFiveLabs 支持':'NineFiveLabs Support'
+  minus.type='button';minus.textContent='−';minus.setAttribute('aria-label',cn?'最小化':'Minimize');minus.onclick=minimize
+  bar.append(b.querySelector('svg').cloneNode(true),title,minus)
+  info.className='feedback';info.setAttribute('role','status')
+  info.textContent=cn?'正在连接客服…':'Connecting to support…'
+  el.append(bar,info);root.append(el);layout()
+  b.inert=true;b.style.pointerEvents='none'
+  const anim=animatePanel(el,false)
+  const done=()=>{
+   if(el!==shell||closing)return
+   b.hidden=true;stopMotion()
+  }
+  if(anim)anim.finished.then(done,done);else done()
+  const current=()=>el===shell&&!closing
+  const failed=()=>{
+   if(!current())return
+   info.textContent=cn?'连接暂时不可用，请收起后重试。尚未发送消息。':'Unable to connect. Minimize and retry. No message was sent.'
+  }
   try{
    const r=await fetch(origin+'/status',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
    if(!r.ok)throw Error()
    const data=await r.json()
    if(data.service!=='support95-v1'||data.live!==true)throw Error()
-   note.hidden=true
-  }catch{
-   note.textContent=cn?'私密咨询暂未开放或连接中断。尚未发送消息，请稍后重试。请勿在公开的 GitHub Issues 留下个人信息。':'Private support is currently unavailable. Nothing was sent. Please try again later. Keep personal information out of public GitHub issues.'
-   caption.textContent=cn?'关闭':'Close';layout();return
-  }finally{loading=false}
-  if(frame)return
-  frame=document.createElement('iframe');frame.title=label;frame.referrerPolicy='no-referrer'
-  const el=frame
-  // Animate the actual chat instead of an empty frame on slower connections.
-  el.style.visibility='hidden';note.hidden=false;b.inert=true;b.style.pointerEvents='none'
-  el.addEventListener('load',()=>reveal(el),{once:true})
-  revealTimer=setTimeout(()=>reveal(el),1800)
-  el.src=origin+'/#lang='+(cn?'zh':'en');monitor();root.append(el);layout()
+   if(!current())return
+   const chat=frame=document.createElement('iframe')
+   chat.title=label;chat.referrerPolicy='no-referrer'
+   chat.style.visibility='hidden'
+   chat.addEventListener('load',()=>{
+    if(!current()||frame!==chat)return
+    clearTimeout(loadTimer);chat.style.visibility='visible';bar.remove();info.remove()
+   },{once:true})
+   loadTimer=setTimeout(failed,12000)
+   chat.src=origin+'/#lang='+(cn?'zh':'en');monitor();el.append(chat)
+  }catch{failed()}
  }
  window.addEventListener('message',e=>{
   if(e.origin!==origin)return
@@ -219,6 +212,6 @@
   }
  })
  document.body.append(container);layout()
- const launch=()=>{if(location.hash==='#support'&&!frame&&note.hidden)b.click()}
+ const launch=()=>{if(location.hash==='#support'&&!shell)b.click()}
  window.addEventListener('hashchange',launch);launch();syncFlag()
 })().catch(()=>{})
