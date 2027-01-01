@@ -1,0 +1,140 @@
+"""Snapshot verified stable installers before retiring older versions."""
+import base64,csv,datetime,hashlib,io,json,os,re,subprocess,sys
+vault='NineFiveLabs/ChequePrintPH-Archive'
+standard='NineFiveLabs/ChequePrintPH'
+management='fixture/example-source'
+delivery=management+'-Downloads'
+
+def check(ok):
+    if not ok: raise RuntimeError('Archive guard failed. Keep old versions and inspect permissions, hashes and release inventory.')
+
+def api(repo,path='',method='GET',data=None,raw=False):
+    token=os.environ[{vault:'ARCHIVE_TOKEN',delivery:'DELIVERY_TOKEN'}.get(repo,'GH_TOKEN')]
+    check(bool(token))
+    cmd=['gh','api','--hostname','github.com','repos/'+repo+path,'-X',method]
+    if raw: cmd+=['-H','Accept: application/octet-stream']
+    if data is not None: cmd+=['--input','-']
+    result=subprocess.run(cmd,env={'PATH':os.environ['PATH'],'HOME':os.environ['HOME'],'GH_TOKEN':token},
+        input=json.dumps(data).encode() if data is not None else None,capture_output=True,timeout=100)
+    check(result.returncode==0)
+    return result.stdout if raw else json.loads(result.stdout)
+
+def listing(repo):
+    out=[]
+    for page in range(1,101):
+        rows=api(repo,f'/releases?per_page=100&page={page}')
+        out+=rows
+        if len(rows)<100:return out
+    check(False)
+
+def stable(rows,edition):
+    return sorted([r for r in rows if not r['draft'] and not r['prerelease'] and
+        re.fullmatch(edition.lower()+r'-v\d+\.\d+\.\d+',r['tag_name'])],
+        key=lambda r:tuple(map(int,r['tag_name'].split('-v')[1].split('.'))),reverse=True)
+
+def collect(r,edition,source):
+    pro=edition=='Pro'
+    tag=r['tag_name']
+    check(source['tag_name']==tag)
+    version=tag.split('-v')[1]
+    exe='ChequePrintPH-'+('Pro-' if pro else '')+'Setup-V'+version+'.exe'
+    sha='SHA256.V'+version+'.txt'
+    names={exe,sha,'Release.V'+version+'.txt','Changelog.V'+version+'.txt'}
+    def assets(item,expected):
+        d={a['name']:a for a in item['assets']}
+        check(set(d)==expected and len(d)==len(item['assets']) and all(a['state']=='uploaded' for a in d.values()))
+        return d
+    src=assets(source,names)
+    dest=assets(r,{exe,sha} if pro else names)
+    files={}
+    for name,a in src.items():
+        check(0<a['size']<20000000)
+        b=api(management if pro else standard,'/releases/assets/'+str(int(a['id'])),raw=True)
+        check(len(b)==a['size'] and 'sha256:'+hashlib.sha256(b).hexdigest()==a['digest'])
+        if name in dest:check((a['size'],a['digest'])==(dest[name]['size'],dest[name]['digest']))
+        files[name]=b
+    check(hashlib.sha256(files[exe]).hexdigest() in files[sha].decode('utf-8-sig').lower())
+    return edition+'/V'+version+'/',files
+
+def csvdata(old,r,repo):
+    stream=io.StringIO()
+    writer=csv.writer(stream)
+    fields=['SnapshotUTC','Asset','Bytes','Downloads','Digest','AssetID','Source']
+    if old:
+        rows=list(csv.reader(io.StringIO(old.decode('utf-8-sig'))))
+        check(rows[0]==fields)
+        writer.writerows(rows)
+    else:writer.writerow(fields)
+    now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for a in r['assets']:
+        writer.writerow([now,a['name'],a['size'],int(a['download_count']),a['digest'],a['id'],
+            'https://api.github.com/repos/'+repo+'/releases/tags/'+r['tag_name']])
+    return stream.getvalue().encode('utf-8-sig')
+
+def guard():
+    m=api(vault)
+    check(m['id']==1520438616 and m['private'] and m['visibility']=='private' and not m['fork'] and m['default_branch']=='main')
+    check(m['owner']['type']=='User' and all(u['id']==m['owner']['id'] for u in api(vault,'/collaborators?per_page=100')))
+
+def tree(ref):
+    d=api(vault,'/git/trees/'+ref+'?recursive=1')
+    check(not d['truncated'])
+    return {x['path']:x['sha'] for x in d['tree']}
+
+def blobid(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+
+def save(items):
+    guard()
+    head=api(vault,'/git/ref/heads/main')['object']['sha']
+    paths=tree(head)
+    entries=[]
+    wanted={}
+    for prefix,files,r,repo in items:
+        path=prefix+'Downloads.csv'
+        old=base64.b64decode(api(vault,'/git/blobs/'+paths[path])['content']) if path in paths else b''
+        for name,b in {**files,'Downloads.csv':csvdata(old,r,repo)}.items():
+            p=prefix+name
+            wanted[p]=blobid(b)
+            if paths.get(p)==wanted[p]:continue
+            check(p==path or p not in paths)
+            sha=api(vault,'/git/blobs','POST',dict(content=base64.b64encode(b).decode(),encoding='base64'))['sha']
+            check(sha==wanted[p])
+            entries.append(dict(path=p,mode='100644',type='blob',sha=sha))
+    base=api(vault,'/git/commits/'+head)['tree']['sha']
+    t=api(vault,'/git/trees','POST',dict(base_tree=base,tree=entries))['sha']
+    c=api(vault,'/git/commits','POST',dict(tree=t,parents=[head],message='Archive verified release files and per-asset counts'))['sha']
+    api(vault,'/git/refs/heads/main','PATCH',dict(sha=c,force=False))
+    after=tree('main')
+    check(all(after.get(p)==sha for p,sha in wanted.items()))
+    guard()
+
+def run(edition):
+    check(edition in ('Standard','Pro'))
+    pro=edition=='Pro'
+    repo=delivery if pro else standard
+    check(os.environ['GITHUB_REPOSITORY'].lower()==(management if pro else standard).lower())
+    rows=stable(listing(repo),edition)
+    check(rows)
+    sources={s['tag_name']:s for s in listing(management)} if pro else {}
+    items=[]
+    for r in rows:
+        prefix,files=collect(r,edition,sources[r['tag_name']] if pro else r)
+        items.append((prefix,files,r,repo))
+    save(items)
+    if not pro:
+        plan=json.load(open(sys.argv[2],encoding='utf-8'))
+        p=next((p for p in plan['plans'] if p['edition']=='standard'),None)
+        if p:
+            check(rows[0]['id']==p['keep']['id'])
+            check({r['id'] for r in rows[1:]}=={r['id'] for r in p['old']})
+    if pro and len(rows)>1:
+        check(api(delivery)['id']==99999999 and api(delivery)['private'])
+        check(api(management,'/releases/latest')['tag_name']==rows[0]['tag_name'])
+        for old in rows[1:]:
+            current=stable(listing(delivery),edition)
+            check(current[0]==rows[0] and old in current and old['tag_name']!=current[0]['tag_name'])
+            guard()
+            check(api(delivery,'/releases/'+str(int(old['id'])),'PATCH',{'draft':True})['draft'])
+    print('Verified private archive for '+edition)
+
+if __name__=='__main__':run(sys.argv[1])

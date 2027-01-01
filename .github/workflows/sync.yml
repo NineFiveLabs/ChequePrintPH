@@ -79,6 +79,19 @@ jobs:
             sleep 6
           done
           exit 1
+      - name: Verify private Standard archive before retirement
+        if: success() && steps.pending.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_TOKEN: ${{ secrets.ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/releases.json.plan"
+          if [[ -z "$ARCHIVE_TOKEN" ]] && jq -e '.plans | all(.edition!="standard" or (.old|length)==0)' "$plan" >/dev/null; then
+            echo "::warning::Archive not configured. No Standard version selected for retirement."
+          else
+            python3 .github/archive_versions.py Standard "$plan"
+          fi
       - name: Recheck the live releases and retire older stable versions
         if: success() && steps.pending.outputs.skip != 'true'
         env:

@@ -1,0 +1,60 @@
+import archive_versions as a
+import os,sys,json,hashlib,base64
+from pathlib import Path
+def exercise(pro):
+    edition='Pro' if pro else 'Standard'
+    os.environ['GITHUB_REPOSITORY']=a.management if pro else a.standard
+    files,blobs,assets={},{},{}
+    src=[];dest=[];others=[];hidden=[]
+    for i in (1,2):
+        v='9.0.'+str(i)
+        tag=edition.lower()+'-v'+v
+        exe='ChequePrintPH-'+('Pro-' if pro else '')+'Setup-V'+v+'.exe'
+        data={exe:b'test', 'SHA256.V'+v+'.txt':hashlib.sha256(b'test').hexdigest().encode(),'Changelog.V'+v+'.txt':b'notes','Release.V'+v+'.txt':b'example'}
+        aa=[]
+        for k,b in data.items():
+            n=len(assets)+1
+            assets[n]=b
+            aa.append(dict(name=k,id=n,state='uploaded',digest='sha256:'+hashlib.sha256(b).hexdigest(),size=len(b),download_count=12))
+        r=dict(tag_name=tag,id=i,draft=False,prerelease=False,assets=aa)
+        src.append(r)
+        dest.append(dict(r,assets=aa[:2] if pro else aa))
+    def fake(repo,path='',method='GET',data=None,raw=False):
+        if repo==a.vault:
+            if not path:return dict(id=1520438616,private=True,visibility='private',fork=False,default_branch='main',owner=dict(id=10,type='User'))
+            if path.startswith('/collaborators'):return others
+            if path.startswith('/git/ref/'):return {'object':{'sha':'111'}}
+            if path.startswith('/git/trees/'):return dict(truncated=False,tree=[dict(path=p,sha=s) for p,s in files.items()])
+            if path.startswith('/git/blobs/'):return blobs[path.split('/')[-1]]
+            if path=='/git/blobs':
+                s=a.blobid(base64.b64decode(data['content']));blobs[s]=data;return dict(sha=s)
+            if path.startswith('/git/commits/'):return dict(tree=dict(sha='111'))
+            if path=='/git/trees':files.update({x['path']:x['sha'] for x in data['tree']});return dict(sha='222')
+            if path=='/git/commits':return dict(sha='333')
+            if path=='/git/refs/heads/main':assert not data['force'];return {}
+        if path.startswith('/releases?'):return src if repo==a.management else dest
+        if path.startswith('/releases/assets/'):return assets[int(path.split('/')[-1])]
+        if path=='/releases/latest':return src[-1]
+        if repo==a.delivery and not path:return dict(id=99999999,private=True)
+        if repo==a.delivery and path=='/releases/1' and method=='PATCH' and data=={'draft':True}:hidden.append(1);return data
+        raise AssertionError(path)
+    a.api=fake
+    sys.argv=['test',edition,'plan.json']
+    Path('plan.json').write_text(json.dumps(dict(plans=[dict(edition='standard',keep=dest[1],old=[dest[0]])])))
+    def blocked():
+        try:a.run(edition)
+        except RuntimeError:return
+        raise AssertionError('unsafe')
+    others.append(dict(id=20));blocked();others.clear()
+    assets[1]=b'bad';blocked();assets[1]=b'test'
+    assert not files and not hidden
+    a.run(edition)
+    assert len(files)==10 and hidden==([1] if pro else [])
+    a.run(edition)
+    csv=base64.b64decode(blobs[files[edition+'/V9.0.1/Downloads.csv']]['content'])
+    assert len(csv.splitlines())==(5 if pro else 9)
+    files[edition+'/V9.0.1/'+src[0]['assets'][0]['name']]='conflict'
+    hidden.clear();blocked();assert not hidden
+    print('PASS',edition,'counts, hashes, conflict, access, retire guard')
+exercise(False)
+exercise(True)
