@@ -82,8 +82,47 @@ def folder_pages(rows):
             versions.setdefault(m[2],[]).append((not m[1],label,tag,row))
         for version in sorted(versions,key=lambda v:tuple(map(int,v.split('.'))),reverse=True):
             lines=[f'# ChequePrintPH {ed} V{version}']
-            for _,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
-                lines.extend(['',f'## [{label} · 打开 GitHub Release ↗]({url}/tag/{tag})'])
+            for full,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
+                body=row['body'].replace('\r\n','\n')
+                if full:
+                    notes,sep,history=body.partition('### Download history · 历史下载次数')
+                    date=re.search(r'原发布日 (\d{4}-\d{2}-\d{2})',history)
+                    check(sep and date)
+                    lines.extend(['',f'🏷️ `{tag}`　·　'+date[1],'',notes.strip()])
+                else:
+                    history=body
+                    lines.extend(['','## 旧版 SHA-256 TXT','','下方哈希值对应旧版 TXT 文件本身。'])
+                assets=row['assets']
+                check(len(assets)==(4 if full else 1))
+                lines.extend(['','---','',f'### Assets · 附件　`{len(assets)}`','',
+                              '| 文件 | SHA-256 | 历史下载次数 | 大小 |','|---|---|---:|---:|'])
+                blocks=[]
+                for asset in sorted(assets,key=lambda x:x['name']):
+                    name=asset['name']
+                    check(re.fullmatch(r'[\w.-]+\.(exe|txt)',name,re.ASCII))
+                    digest=asset['digest']
+                    check(re.fullmatch('sha256:[0-9a-f]{64}',digest))
+                    sha=digest[7:]
+                    counts=[]
+                    for line in history.splitlines():
+                        fields=[s.strip() for s in line.strip('|').split('|')]
+                        if full and len(fields)==3 and fields[0]==name and fields[1].isdigit():
+                            source,num=fields[2],fields[1]
+                            check(source in ('管理仓库','授权下载页','公开下载页'))
+                        elif not full and len(fields)==4 and fields[1]==name and fields[3].isdigit():
+                            source='授权下载页' if fields[0].endswith('Downloads') else '管理仓库'
+                            num=fields[3]
+                        else:continue
+                        counts.append(source+' '+num if ed=='Pro' else num)
+                    check(counts)
+                    count='<br>'.join(sorted(counts))
+                    size=asset['size']
+                    display=f'{size//1024} KiB' if size and size%1024==0 else f'{size} B'
+                    lines.append(f'| 📦 [{name}]({url}/download/{tag}/{name}) | `{sha[:16]}…` | {count} | {display} |')
+                    blocks.extend(['',f'**{name}**','','```text',sha,'```'])
+                note='历史下载次数按来源分别统计，均为归档前的累计记录。' if ed=='Pro' else '历史下载次数为归档前公开下载页的累计记录。'
+                lines.extend(['',note,'','<details>','<summary>完整 SHA-256</summary>',*blocks,'','</details>','',
+                              f'[查看原生 Release 及归档后下载次数 ↗]({url}/tag/{tag})'])
             docs[f'{ed}/V{version}/README.md']=('\n'.join(lines)+'\n').encode()
     return docs
 

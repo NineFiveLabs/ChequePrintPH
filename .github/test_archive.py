@@ -62,17 +62,30 @@ def exercise(pro):
     a.run(edition)
     assert len(files)==1 and all(k.endswith("README.md") for k in files) and not any("V9.0.2/" in p for p in files) and hidden==([1] if pro else [])
     view=base64.b64decode(blobs[files[edition+'/V9.0.1/README.md']]['content']).decode()
-    assert 'GitHub Release' in view and '/download/' not in view and '/releases/tag/'+edition.lower()+'-v9.0.1)' in view
+    assert view.count('/download/')==4 and view.count('```text')==4 and '/releases/tag/'+edition.lower()+'-v9.0.1)' in view
     a.run(edition)
     assert len(releases)==1 and len(releases[0]['assets'])==4 and not releases[0]['draft']
     assert releases[0]['body'].count('| 12 |')==4
     if pro:assert releases[0]['body'].count('管理仓库')==2
+    original=releases[0]['assets'][0]['digest']
     releases[0]['assets'][0]['digest']='bad'
     hidden.clear();blocked();assert not hidden
     assert set(files)=={edition+'/V9.0.1/README.md'}
     txt=dict(tag_name='previous-txt-'+edition.lower()+'-v9.0.1',draft=False,prerelease=False)
-    txt['assets']=[dict(name='SHA256.V9.0.1.txt')]
-    assert a.folder_pages(releases+[txt])[edition+'/V9.0.1/README.md'].count(b'/tag/')==2
+    releases[0]['assets'][0]['digest']=original
+    name='SHA256.V9.0.1.txt'
+    txt['assets']=[dict(name=name,size=27,digest='sha256:'+'a'*64)]
+    txt['body']=f'| sample | {name} | 1 | 4 |'
+    if pro:txt['body']+=f'\n| sample-Downloads | {name} | 2 | 5 |'
+    def page(rows):return a.folder_pages(rows)[edition+'/V9.0.1/README.md'].decode()
+    old=page([txt])
+    combined=page([txt]+releases)
+    assert combined==page(releases+[txt]) and combined.count('/tag/')==2
+    assert old.split('## 旧版')[1] in combined and combined.count('/download/')==5
+    assert combined.count('```text')==5 and 'a'*64 in combined
+    for row in [txt]+releases:
+        assert '/download/'+row['tag_name']+'/'+name in combined
+    assert ('授权下载页 5<br>管理仓库 4' if pro else '| 4 |') in combined
     print('PASS',edition,'counts, hashes, conflict, access, retire guard')
 exercise(False)
 exercise(True)
