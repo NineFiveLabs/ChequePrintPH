@@ -16,11 +16,22 @@ def exercise(pro):
             n=len(assets)+1
             assets[n]=b
             aa.append(dict(name=k,id=n,state='uploaded',digest='sha256:'+hashlib.sha256(b).hexdigest(),size=len(b),download_count=12))
-        r=dict(tag_name=tag,id=i,draft=False,prerelease=False,assets=aa)
+        r=dict(body='notes',published_at='2026-12-28',tag_name=tag,id=i,draft=False,prerelease=False,assets=aa)
         src.append(r)
         dest.append(dict(r,assets=aa[:2] if pro else aa))
+    releases=[]
+    def upload(rid,name,b):
+        assert rid==42
+        releases[0]['assets'].append(dict(name=name,size=len(b),state='uploaded',digest='sha256:'+hashlib.sha256(b).hexdigest()))
+    a.upload_native=upload
     def fake(repo,path='',method='GET',data=None,raw=False):
         if repo==a.vault:
+            if path.startswith('/releases?'):return releases
+            if path=='/releases' and method=='POST':
+                releases.append(dict(data,id=42,assets=[]));return releases[0]
+            if path=='/releases/42':
+                if data:releases[0].update(data)
+                return releases[0]
             if not path:return dict(id=1520438616,private=True,visibility='private',fork=False,default_branch='main',owner=dict(id=10,type='User'))
             if path.startswith('/collaborators'):return others
             if path.startswith('/git/ref/'):return {'object':{'sha':'111'}}
@@ -53,8 +64,14 @@ def exercise(pro):
     view=base64.b64decode(blobs[files[edition+'/V9.0.1/README.md']]['content']).decode()
     assert 'Assets' in view and '|12|' in view and 'SHA-256' in view and 'Setup-V9.0.1.exe' in view
     a.run(edition)
+    assert len(releases)==1 and len(releases[0]['assets'])==4 and not releases[0]['draft']
+    assert releases[0]['body'].count('| 12 |')==4
+    if pro:assert releases[0]['body'].count('管理仓库')==2
+    releases[0]['assets'][0]['digest']='bad'
+    hidden.clear();blocked();assert not hidden
+    releases[0]['assets'].pop()
     csv=base64.b64decode(blobs[files[edition+'/V9.0.1/Downloads.csv']]['content'])
-    assert len(csv.splitlines())==(5 if pro else 9)
+    assert len(csv.splitlines())==(7 if pro else 13)
     files[edition+'/V9.0.1/'+src[0]['assets'][0]['name']]='conflict'
     hidden.clear();blocked();assert not hidden
     print('PASS',edition,'counts, hashes, conflict, access, retire guard')

@@ -122,6 +122,57 @@ def save(items):
     check(all(after.get(p)==sha for p,sha in wanted.items()))
     guard()
 
+
+def upload_native(rid,name,b):
+    from urllib.request import Request,build_opener,HTTPRedirectHandler
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self,*args):return None
+    url='https://uploads.github.com/repos/'+vault+'/releases/'+str(int(rid))+'/assets?name='+name
+    req=Request(url,data=b,headers={'Authorization':'Bearer '+os.environ['ARCHIVE_TOKEN'],'Content-Type':'application/octet-stream'})
+    with build_opener(NoRedirect).open(req,timeout=60) as res:
+        check(json.load(res)['digest']=='sha256:'+hashlib.sha256(b).hexdigest())
+
+def native(prefix,files,r,repo):
+    guard()
+    edition,v=prefix.rstrip('/').split('/')
+    tag=edition.lower()+'-v'+v[1:]
+    check(r['tag_name']==tag and re.fullmatch(r'(Standard|Pro)/V\d+\.\d+\.\d+/',prefix))
+    check(len(files)==4 and all(re.fullmatch(r'[\w.-]+\.(exe|txt)',n,re.ASCII) for n in files))
+    title='ChequePrintPH '+edition+' '+v
+    notes=r.get('_notes') or (r.get('body') or '').split('<a href=')[0].strip()
+    dest={x['name']:x for x in r['assets']}
+    source={x['name']:x for x in r.get('_extra',[])}
+    lines=[notes,'','### Download history · 历史下载次数','', '原发布日 '+r['published_at'][:10]+' · 归档前累计次数','','| 文件 | 下载次数 | 来源 |','|---|---:|---|']
+    for name in sorted(files):
+        a=dest.get(name) or source.get(name)
+        check(a and a['digest']=='sha256:'+hashlib.sha256(files[name]).hexdigest())
+        origin=('管理仓库' if name not in dest else '授权下载页') if edition=='Pro' else '公开下载页'
+        lines.append(f"| {name} | {int(a['download_count'])} | {origin} |")
+    body='\n'.join(lines)+'\n\n下方 Assets 的下载次数自归档后单独累计。'
+    matches=[x for x in listing(vault) if x['tag_name']==tag]
+    check(len(matches)<=1)
+    cur=matches[0] if matches else api(vault,'/releases','POST',dict(tag_name=tag,name=title,body=body,draft=True,prerelease=False,target_commitish='main'))
+    path='/releases/'+str(int(cur['id']))
+    def inspect(x,complete):
+        check(x['tag_name']==tag and x['name']==title and not x['prerelease'])
+        seen=set()
+        for a in x['assets']:
+            name=a['name']
+            check(name in files and name not in seen and a['state']=='uploaded' and a['size']==len(files[name]) and a['digest']=='sha256:'+hashlib.sha256(files[name]).hexdigest())
+            seen.add(name)
+        if complete:check(seen==set(files))
+        return seen
+    seen=inspect(cur,not cur['draft'])
+    for n in sorted(set(files)-seen):upload_native(cur['id'],n,files[n])
+    inspect(api(vault,path),True)
+    guard()
+    if cur['draft'] or cur['body'].replace('\r\n','\n')!=body:
+        api(vault,path,'PATCH',dict(body=body,draft=False,make_latest='false'))
+    final=api(vault,path)
+    inspect(final,True)
+    check(not final['draft'] and final['body'].replace('\r\n','\n')==body)
+    print('PASS private native release and four verified assets')
+
 def run(edition):
     check(edition in ('Standard','Pro'))
     pro=edition=='Pro'
@@ -136,8 +187,13 @@ def run(edition):
     items=[]
     for r in rows[1:]:
         prefix,files=collect(r,edition,sources[r['tag_name']] if pro else r)
-        items.append((prefix,files,r,repo))
+        item=dict(r)
+        if pro:
+            item['_notes']=sources[r['tag_name']]['body'].strip()
+            item['_extra']=sources[r['tag_name']]['assets']
+        items.append((prefix,files,item,repo))
     save(items)
+    for item in items:native(*item)
     if not pro:
         plan=json.load(open(sys.argv[2],encoding='utf-8'))
         p=next((p for p in plan['plans'] if p['edition']=='standard'),None)
