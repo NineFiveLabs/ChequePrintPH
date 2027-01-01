@@ -57,6 +57,9 @@ Print checks from any Philippine bank offline. Enter a payee, issue date and pes
 
 `ChequePrintPH-Setup-V1.8.6.exe`
 
+Please ensure the SHA-256 hash of your downloaded installer matches the published value. If it differs, do not install.  
+请确认下载的安装包 SHA-256 哈希值与公布的数值一致。如不一致，请勿安装。
+
 ```text
 7ed31d25995fc27eecc8a04cc7afd933ede244097d554bc036d5590578d735f2
 ```
@@ -72,6 +75,9 @@ Print checks from any Philippine bank offline. Enter a payee, issue date and pes
 <summary><b>Pro SHA-256 · 专业版文件校验值</b></summary>
 
 `ChequePrintPH-Pro-Setup-V2.8.5.exe`
+
+Please ensure the SHA-256 hash of your downloaded installer matches the published value. If it differs, do not install.  
+请确认下载的安装包 SHA-256 哈希值与公布的数值一致。如不一致，请勿安装。
 
 ```text
 69b2e6453f58ec8198618b5df8239669f39408df2aeb39cc3fcb3092ec93c945

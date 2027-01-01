@@ -68,6 +68,16 @@ export function retire(plan,ops){
     console.log('Removed '+target.tag_name);
   }
 }
+export function checksumFiles({std,hash,pro,proHash}){
+  const result=[];
+  for(const [prefix,version,digest] of [['',std,hash],['Pro-',pro,proHash]]){
+    assert(/^\d+\.\d+\.\d+$/.test(version) && /^[a-f0-9]{64}$/i.test(digest));
+    const name=prefix?'Pro-V'+version+'.txt':'standard-v'+version+'/SHA256.V'+version+'.txt';
+    const exe='ChequePrintPH-'+prefix+'Setup-V'+version+'.exe';
+    result.push(['docs/checksums/'+name,exe+'\n\nSHA-256\n'+digest.toUpperCase()+'\n\n'+"Please ensure the SHA-256 hash matches the value published\non our official website. If it differs, do not install.\n\n请确认 SHA-256 哈希值与官网公布的数值一致。\n如不一致，请勿安装。\n\nhttps://ninefivelabs.github.io/ChequePrintPH/\n"]);
+  }
+  return result;
+}
 function stage(list,file){
   const previous={};
   for(const edition of editions){
@@ -82,11 +92,12 @@ function stage(list,file){
   }
   for(const path of files)writeFileSync(path,render(read(path),state.data));
   if(process.env.GITHUB_ACTIONS==='true'){
-    const {pro,proHash}=state.data;
-    mkdirSync('docs/checksums',{recursive:true});
-    const checksum='docs/checksums/Pro-V'+pro+'.txt';
-    writeFileSync(checksum,proHash+'  ChequePrintPH-Pro-Setup-V'+pro+'.exe\n');
-    execFileSync('git',['add','--',checksum]);
+    const {std,hash,pro,proHash}=state.data;
+    for(const [name,content] of checksumFiles({std,hash,pro,proHash})){
+      mkdirSync(name.slice(0,name.lastIndexOf('/')),{recursive:true});
+      writeFileSync(name,content);
+      execFileSync('git',['add','--',name]);
+    }
     const log='docs/CHANGELOG.md';
     let history=read(log);
     const entries=[];

@@ -1,0 +1,12 @@
+ChequePrintPH-Setup-V1.8.6.exe
+
+SHA-256
+7ED31D25995FC27EECC8A04CC7AFD933EDE244097D554BC036D5590578D735F2
+
+Please ensure the SHA-256 hash matches the value published
+on our official website. If it differs, do not install.
+
+请确认 SHA-256 哈希值与官网公布的数值一致。
+如不一致，请勿安装。
+
+https://ninefivelabs.github.io/ChequePrintPH/
