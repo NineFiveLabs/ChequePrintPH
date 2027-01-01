@@ -68,27 +68,9 @@ def tree(ref):
 
 def blobid(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 
-def navigation(rows):
-    url='https://github.com/'+vault+'/releases'
-    lines=['# ChequePrintPH · 私有档案库','','[全部归档 · Releases]('+url+')','']
-    for title in ['Standard · 标准版','Pro · 专业版']:
-        edition=title.split()[0].lower()
-        lines.extend(['## '+title,''])
-        links=[]
-        for r in rows:
-            tag=r['tag_name']
-            match=re.fullmatch(r'(previous-txt-)?'+edition+r'-v(\d+\.\d+\.\d+)',tag)
-            if not match or r['draft'] or r['prerelease']:continue
-            v=match[2]
-            name='旧版 SHA-256 TXT' if match[1] else '完整发行文件'
-            links.append((tuple(map(int,v.split('.'))),not match[1],f'- [V{v} · {name}]({url}/tag/{tag})'))
-        lines.extend(x[2] for x in sorted(links,reverse=True))
-        lines.append('')
-    return ('\n'.join(lines)+'\n点击版本查看历史下载次数，在 **Assets（附件）** 下点击文件名下载。\n').encode()
-
 def folder_pages(rows):
     url='https://github.com/'+vault+'/releases'
-    docs={'README.md':navigation(rows)}
+    docs={}
     for title in ['Standard · 标准版','Pro · 专业版']:
         ed=title.split()[0]
         versions={}
@@ -98,14 +80,11 @@ def folder_pages(rows):
             if not m or row['draft'] or row['prerelease']:continue
             label='旧版 SHA-256 TXT' if m[1] else '完整发行文件'
             versions.setdefault(m[2],[]).append((not m[1],label,tag,row))
-        links=[]
         for version in sorted(versions,key=lambda v:tuple(map(int,v.split('.'))),reverse=True):
             lines=[f'# ChequePrintPH {ed} V{version}']
             for _,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
-                links.append(f'- [V{version} · {label}]({url}/tag/{tag})')
                 lines.extend(['',f'## [{label} · 打开 GitHub Release ↗]({url}/tag/{tag})'])
             docs[f'{ed}/V{version}/README.md']=('\n'.join(lines)+'\n').encode()
-        if links:docs[ed+'/README.md']=('# '+title+'\n\n'+'\n'.join(links)+'\n').encode()
     return docs
 
 def save(items):
