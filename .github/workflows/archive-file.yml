@@ -1,0 +1,35 @@
+name: Archive one file before removal
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number without V / 版本号（不含 V）'
+        required: true
+        type: string
+      filename:
+        description: 'Exact attachment filename / 附件完整文件名'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: archive-file-${{ inputs.version }}-${{ inputs.filename }}
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main' && github.repository == 'NineFiveLabs/ChequePrintPH' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Save verified attachment without changing the source
+        working-directory: .github
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_TOKEN: ${{ secrets.ARCHIVE_TOKEN }}
+          VERSION: ${{ inputs.version }}
+          FILENAME: ${{ inputs.filename }}
+        run: |
+          python3 -c "import archive_versions as a, os; a.snapshot('Standard', os.environ['VERSION'], os.environ['FILENAME'])"

@@ -46,6 +46,7 @@ def exercise(pro):
         if path.startswith('/releases?'):return src if repo==a.management else dest
         if path.startswith('/releases/assets/'):return assets[int(path.split('/')[-1])]
         if path=='/releases/latest':return src[-1]
+        if repo==a.management and not path:return dict(private=True)
         if repo==a.delivery and not path:return dict(id=99999999,private=True)
         if repo==a.delivery and path=='/releases/1' and method=='PATCH' and data=={'draft':True}:hidden.append(1);return data
         raise AssertionError(path)
@@ -65,8 +66,8 @@ def exercise(pro):
     assert view.count('/download/')==4 and view.count('```text')==4 and '/releases/tag/'+edition.lower()+'-v9.0.1)' in view
     a.run(edition)
     assert len(releases)==1 and len(releases[0]['assets'])==4 and not releases[0]['draft']
-    assert releases[0]['body'].count('| 12 |')==4
-    if pro:assert releases[0]['body'].count('管理仓库')==2
+    assert releases[0]['body'].count('| 12 |')==(6 if pro else 4)
+    if pro:assert releases[0]['body'].count('管理仓库')==4
     original=releases[0]['assets'][0]['digest']
     releases[0]['assets'][0]['digest']='bad'
     hidden.clear();blocked();assert not hidden
@@ -85,7 +86,36 @@ def exercise(pro):
     assert combined.count('```text')==5 and 'a'*64 in combined
     for row in [txt]+releases:
         assert '/download/'+row['tag_name']+'/'+name in combined
-    assert ('授权下载页 5<br>管理仓库 4' if pro else '| 4 |') in combined
+    assert ('| 5 | 4 | **9** |' if pro else '| 4 | — | **4** |') in combined
+    assert ('| 12 | 12 | **24** |' if pro else '| 12 | — | **12** |') in combined
+    assert ('授权下载' if pro else '公开下载')+' | 管理下载 | 合计' in combined
+    assert '管理仓库' not in combined
+    full_record=releases.pop()
+    files.clear()
+    records=[]
+    for kind in [x['name'] for x in src[0]['assets']]:
+        part=a.snapshot(edition,'9.0.1',kind)
+        assert part==a.snapshot(edition,'9.0.1',kind)
+        assert len(releases)==1 and not hidden
+        records.append(releases.pop())
+        files.clear()
+    assert len({x['tag_name'] for x in records})==4
+    many=page(records+[txt,full_record])
+    assert many.count('/download/')==9 and many.count('/tag/')==6
+    assert all('/download/'+x['tag_name']+'/' in many for x in records)
+    assert page(records+[txt,full_record])==page([full_record,txt]+records[::-1])
+    extra=dict(src[0]['assets'][0],name='Guide-v9.pdf',download_count=0)
+    src[0]['assets'].append(extra)
+    if not pro and dest[0]['assets'] is not src[0]['assets']:dest[0]['assets'].append(extra)
+    assert len(a.collect(dest[0],edition,src[0])[1])==5
+    a.snapshot(edition,'9.0.1',extra['name'])
+    pdf=releases.pop()
+    assert ('| — | 0 | **0** |' if pro else '| 0 | — | **0** |') in page([pdf])
+    assert page(records+[pdf,txt,full_record]).count('/download/')==10
+    assert 'Guide-v9.pdf' in page([pdf])
+    assert not a.safe_name('../a') and not a.safe_name('a|b')
+    print('PASS',edition,'extra PDF, missing source and zero')
+    print('PASS',edition,'four staged assets and prior TXT plus full release')
     print('PASS',edition,'counts, hashes, conflict, access, retire guard')
 exercise(False)
 exercise(True)

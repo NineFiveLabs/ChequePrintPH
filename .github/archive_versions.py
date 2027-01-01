@@ -1,4 +1,5 @@
 """Snapshot verified stable installers before retiring older versions."""
+from urllib.parse import quote
 import base64,csv,datetime,hashlib,io,json,os,re,subprocess,sys
 vault='NineFiveLabs/ChequePrintPH-Archive'
 standard='NineFiveLabs/ChequePrintPH'
@@ -19,13 +20,29 @@ def api(repo,path='',method='GET',data=None,raw=False):
     check(result.returncode==0)
     return result.stdout if raw else json.loads(result.stdout)
 
+def safe_name(name):
+    return bool(re.fullmatch(r'[\w.+ -]+',name) and name.strip(' .') and name==name.strip())
+
+def all_assets(repo,rid):
+    page=1
+    result=[]
+    while True:
+        batch=api(repo,f'/releases/{int(rid)}/assets?per_page=100&page={page}')
+        result.extend(batch)
+        if len(batch)<100:return result
+        page+=1
+
 def listing(repo):
     out=[]
-    for page in range(1,101):
+    page=0
+    while True:
+        page+=1
         rows=api(repo,f'/releases?per_page=100&page={page}')
+        for row in rows:
+            if len(row.get('assets',[]))>=100:
+                row['assets']=all_assets(repo,row['id'])
         out+=rows
         if len(rows)<100:return out
-    check(False)
 
 def stable(rows,edition):
     return sorted([r for r in rows if not r['draft'] and not r['prerelease'] and
@@ -42,14 +59,15 @@ def collect(r,edition,source):
     names={exe,sha,'Release.V'+version+'.txt','Changelog.V'+version+'.txt'}
     def assets(item,expected):
         d={a['name']:a for a in item['assets']}
-        check(set(d)==expected and len(d)==len(item['assets']) and all(a['state']=='uploaded' for a in d.values()))
+        check(set(d)>=expected and len(d)==len(item['assets']) and all(a['state']=='uploaded' for a in d.values()))
         return d
     src=assets(source,names)
     dest=assets(r,{exe,sha} if pro else names)
     files={}
-    for name,a in src.items():
+    for name,a in {**dest,**src}.items():
+        check(safe_name(name))
         check(0<a['size']<20000000)
-        b=api(management if pro else standard,'/releases/assets/'+str(int(a['id'])),raw=True)
+        b=api((management if name in src else delivery) if pro else standard,'/releases/assets/'+str(int(a['id'])),raw=True)
         check(len(b)==a['size'] and 'sha256:'+hashlib.sha256(b).hexdigest()==a['digest'])
         if name in dest:check((a['size'],a['digest'])==(dest[name]['size'],dest[name]['digest']))
         files[name]=b
@@ -76,13 +94,13 @@ def folder_pages(rows):
         versions={}
         for row in rows:
             tag=row['tag_name']
-            m=re.fullmatch(r'(previous-txt-)?'+ed.lower()+r'-v(\d+\.\d+\.\d+)',tag)
+            m=re.fullmatch(r'(previous-txt-|part-[0-9]+-[0-9]+-)?'+ed.lower()+r'-v(\d+\.\d+\.\d+)',tag)
             if not m or row['draft'] or row['prerelease']:continue
             label='旧版 SHA-256 TXT' if m[1] else '完整发行文件'
             versions.setdefault(m[2],[]).append((not m[1],label,tag,row))
         for version in sorted(versions,key=lambda v:tuple(map(int,v.split('.'))),reverse=True):
             lines=[f'# ChequePrintPH {ed} V{version}']
-            for full,label,tag,row in sorted(versions[version],key=lambda e:e[0],reverse=True):
+            for full,label,tag,row in sorted(versions[version],key=lambda e:(e[0],e[2]),reverse=True):
                 body=row['body'].replace('\r\n','\n')
                 if full:
                     notes,sep,history=body.partition('### Download history · 历史下载次数')
@@ -91,36 +109,41 @@ def folder_pages(rows):
                     lines.extend(['',f'🏷️ `{tag}`　·　'+date[1],'',notes.strip()])
                 else:
                     history=body
-                    lines.extend(['','## 旧版 SHA-256 TXT','','下方哈希值对应旧版 TXT 文件本身。'])
+                    if tag.startswith('part-'):
+                        lines.extend(['','## 单独归档 · '+row['assets'][0]['name']])
+                    else:lines.extend(['','## 旧版 SHA-256 TXT','','下方哈希值对应旧版 TXT 文件本身。'])
                 assets=row['assets']
-                check(len(assets)==(4 if full else 1))
+                check(len(assets)>=4 if full else len(assets)==1)
                 lines.extend(['','---','',f'### Assets · 附件　`{len(assets)}`','',
-                              '| 文件 | SHA-256 | 历史下载次数 | 大小 |','|---|---|---:|---:|'])
+                              '| 文件 | SHA-256 | 大小 | '+('授权下载' if ed=='Pro' else '公开下载')+' | 管理下载 | 合计 |','|---|---|---:|---:|---:|---:|'])
                 blocks=[]
                 for asset in sorted(assets,key=lambda x:x['name']):
                     name=asset['name']
-                    check(re.fullmatch(r'[\w.-]+\.(exe|txt)',name,re.ASCII))
+                    check(safe_name(name))
                     digest=asset['digest']
                     check(re.fullmatch('sha256:[0-9a-f]{64}',digest))
                     sha=digest[7:]
-                    counts=[]
+                    counts={}
                     for line in history.splitlines():
                         fields=[s.strip() for s in line.strip('|').split('|')]
-                        if full and len(fields)==3 and fields[0]==name and fields[1].isdigit():
+                        if (full or tag.startswith("part-")) and len(fields)==3 and fields[0]==name and fields[1].isdigit():
                             source,num=fields[2],fields[1]
                             check(source in ('管理仓库','授权下载页','公开下载页'))
                         elif not full and len(fields)==4 and fields[1]==name and fields[3].isdigit():
-                            source='授权下载页' if fields[0].endswith('Downloads') else '管理仓库'
+                            source=('授权下载页' if fields[0].endswith('Downloads') else '管理仓库') if ed=='Pro' else '公开下载页'
                             num=fields[3]
                         else:continue
-                        counts.append(source+' '+num if ed=='Pro' else num)
+                        check(source not in counts)
+                        counts[source]=int(num)
                     check(counts)
-                    count='<br>'.join(sorted(counts))
+                    primary='授权下载页' if ed=='Pro' else '公开下载页'
+                    check(set(counts)<={primary,'管理仓库'})
+                    count=str(counts.get(primary,'—'))+' | '+str(counts.get('管理仓库','—'))+' | **'+str(sum(counts.values()))+'**'
                     size=asset['size']
                     display=f'{size//1024} KiB' if size and size%1024==0 else f'{size} B'
-                    lines.append(f'| 📦 [{name}]({url}/download/{tag}/{name}) | `{sha[:16]}…` | {count} | {display} |')
+                    lines.append(f'| 📦 [{name}]({url}/download/{tag}/{quote(name)}) | `{sha[:16]}…` | {display} | {count} |')
                     blocks.extend(['',f'**{name}**','','```text',sha,'```'])
-                note='历史下载次数按来源分别统计，均为归档前的累计记录。' if ed=='Pro' else '历史下载次数为归档前公开下载页的累计记录。'
+                note='下载次数为归档前的累计记录。— 表示该来源没有记录，0 表示该来源记录为零。'
                 lines.extend(['',note,'','<details>','<summary>完整 SHA-256</summary>',*blocks,'','</details>','',
                               f'[查看原生 Release 及归档后下载次数 ↗]({url}/tag/{tag})'])
             docs[f'{ed}/V{version}/README.md']=('\n'.join(lines)+'\n').encode()
@@ -130,7 +153,8 @@ def save(items):
     guard()
     head=api(vault,'/git/ref/heads/main')['object']['sha']
     paths=tree(head)
-    docs=folder_pages(listing(vault))
+    targets={prefix+'README.md' for prefix,_,_,_ in items}
+    docs={p:b for p,b in folder_pages(listing(vault)).items() if p in targets}
     for prefix,files,r,repo in items:
         check(('/tag/'+r['tag_name']+')').encode() in docs[prefix+'README.md'])
     wanted={}
@@ -159,33 +183,40 @@ def upload_native(rid,name,b):
     from urllib.request import Request,build_opener,HTTPRedirectHandler
     class NoRedirect(HTTPRedirectHandler):
         def redirect_request(self,*args):return None
-    url='https://uploads.github.com/repos/'+vault+'/releases/'+str(int(rid))+'/assets?name='+name
+    url='https://uploads.github.com/repos/'+vault+'/releases/'+str(int(rid))+'/assets?name='+quote(name)
     req=Request(url,data=b,headers={'Authorization':'Bearer '+os.environ['ARCHIVE_TOKEN'],'Content-Type':'application/octet-stream'})
     with build_opener(NoRedirect).open(req,timeout=60) as res:
         check(json.load(res)['digest']=='sha256:'+hashlib.sha256(b).hexdigest())
 
-def native(prefix,files,r,repo):
+def native(prefix,files,r,repo,part=None):
     guard()
     edition,v=prefix.rstrip('/').split('/')
     tag=edition.lower()+'-v'+v[1:]
     check(r['tag_name']==tag and re.fullmatch(r'(Standard|Pro)/V\d+\.\d+\.\d+/',prefix))
-    check(len(files)==4 and all(re.fullmatch(r'[\w.-]+\.(exe|txt)',n,re.ASCII) for n in files))
+    check((len(files)==1 if part else len(files)>=4) and all(safe_name(n) for n in files))
     title='ChequePrintPH '+edition+' '+v
+    if part:
+        tag=part+tag
+        title+=' · '+next(iter(files))
     notes=r.get('_notes') or (r.get('body') or '').split('<a href=')[0].strip()
     dest={x['name']:x for x in r['assets']}
     source={x['name']:x for x in r.get('_extra',[])}
     lines=[notes,'','### Download history · 历史下载次数','', '原发布日 '+r['published_at'][:10]+' · 归档前累计次数','','| 文件 | 下载次数 | 来源 |','|---|---:|---|']
+    if part:lines=[title,'','| 文件 | 下载次数 | 来源 |','|---|---:|---|']
     for name in sorted(files):
         a=dest.get(name) or source.get(name)
         check(a and a['digest']=='sha256:'+hashlib.sha256(files[name]).hexdigest())
-        origin=('管理仓库' if name not in dest else '授权下载页') if edition=='Pro' else '公开下载页'
-        lines.append(f"| {name} | {int(a['download_count'])} | {origin} |")
+        for table,origin in [(dest,'授权下载页' if edition=='Pro' else '公开下载页'),(source,'管理仓库')]:
+            if name not in table:continue
+            check(table[name]['digest']==a['digest'])
+            lines.append(f"| {name} | {int(table[name]['download_count'])} | {origin} |")
     body='\n'.join(lines)+'\n\n下方 Assets 的下载次数自归档后单独累计。'
     matches=[x for x in listing(vault) if x['tag_name']==tag]
     check(len(matches)<=1)
     cur=matches[0] if matches else api(vault,'/releases','POST',dict(tag_name=tag,name=title,body=body,draft=True,prerelease=False,target_commitish='main'))
     path='/releases/'+str(int(cur['id']))
     def inspect(x,complete):
+        if len(files)>=100:x['assets']=all_assets(vault,x['id'])
         check(x['tag_name']==tag and x['name']==title and not x['prerelease'])
         seen=set()
         for a in x['assets']:
@@ -198,12 +229,48 @@ def native(prefix,files,r,repo):
     for n in sorted(set(files)-seen):upload_native(cur['id'],n,files[n])
     inspect(api(vault,path),True)
     guard()
+    if part and not cur['draft']:
+        check(cur['body'].splitlines()[0]==title)
+        body=cur['body'].replace('\r\n','\n')
     if cur['draft'] or cur['body'].replace('\r\n','\n')!=body:
         api(vault,path,'PATCH',dict(body=body,draft=False,make_latest='false'))
     final=api(vault,path)
     inspect(final,True)
     check(not final['draft'] and final['body'].replace('\r\n','\n')==body)
-    print('PASS private native release and four verified assets')
+    print('PASS private native release and verified assets')
+    return tag
+
+def snapshot(edition,version,kind):
+    pro=edition=='Pro'
+    check(edition in ('Standard','Pro') and re.fullmatch(r'\d+\.\d+\.\d+',version))
+    check(os.environ['GITHUB_REPOSITORY'].lower()==(management if pro else standard).lower())
+    guard()
+    if pro:check(api(delivery)['private'] and api(management)['private'])
+    tag=edition.lower()+'-v'+version
+    name=kind
+    check(safe_name(name))
+    def find(repo):
+        rows=[r for r in stable(listing(repo),edition) if r['tag_name']==tag]
+        check(len(rows)<=1)
+        return [a for r in rows for a in r['assets'] if a['name']==name]
+    src=find(management) if pro else []
+    dest=find(delivery if pro else standard)
+    check(len(src)<=1 and len(dest)<=1 and bool(src or dest))
+    ref=(src or dest)[0]
+    check(0<ref['size']<20000000)
+    for asset in src+dest:
+        check(asset['state']=='uploaded' and asset['digest']==ref['digest'] and asset['size']==ref['size'])
+    repo=(management if src else delivery) if pro else standard
+    data=api(repo,'/releases/assets/'+str(int(ref['id'])),raw=True)
+    check(len(data)==ref['size'] and 'sha256:'+hashlib.sha256(data).hexdigest()==ref['digest'])
+    part='part-'+str(int(dest[0]['id']) if dest else 0)+'-'+str(int(src[0]['id']) if src else 0)+'-'
+    item=dict(tag_name=tag,assets=dest,_extra=src,published_at='')
+    prefix=edition+'/V'+version+'/'
+    files={name:data}
+    item['tag_name']=native(prefix,files,item,repo,part)
+    save([(prefix,files,item,repo)])
+    return item['tag_name']
+
 
 def run(edition):
     check(edition in ('Standard','Pro'))
