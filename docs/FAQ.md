@@ -62,9 +62,11 @@ The installers are unsigned. Verify the source and SHA-256 in the [README](../RE
 
 [Website](https://ninefivelabs.github.io/ChequePrintPH/) · [Back to ChequePrintPH](../README.md)
 
+<br><br>
+
 <a name="zh-cn"></a>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-divider-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-divider.svg" alt="简体中文" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-section-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-section.svg" alt="" width="100%"></picture></p>
 
 <details>
 <summary><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-menu-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-menu.svg" alt="语言 · 点击切换语言" align="absmiddle"></picture></summary>
