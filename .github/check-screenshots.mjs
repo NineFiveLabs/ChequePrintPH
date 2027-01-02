@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 
-for (const [cwd, file] of [['.', 'README.md'], ['.', 'README.zh-CN.md'], ['site', 'index.html'], ['site', 'zh/index.html']]) {
+for (const [cwd, file] of [['.', 'README.md'], ['site', 'index.html'], ['site', 'zh/index.html']]) {
   const original = execFileSync('git', ['show', 'HEAD:' + file], {cwd, encoding: 'utf8'});
   const output = readFileSync(cwd + '/' + file, 'utf8');
   const links = text => text.match(/[^\s"'()<>]*\.png(?:\?[^\s"'()<>]*)?/gi) || [];
@@ -30,7 +30,7 @@ for(const edition of ['standard','pro']){
 
 if (process.env.GITHUB_ACTIONS === 'true') {
   const {data} = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/releases.json.plan', 'utf8'));
-  for (const [cwd, file] of [['.', 'README.md'], ['.', 'README.zh-CN.md'], ['site', 'index.html'], ['site', 'zh/index.html']]) {
+  for (const [cwd, file] of [['.', 'README.md'], ['site', 'index.html'], ['site', 'zh/index.html']]) {
     const path = cwd === '.' ? file : cwd + '/' + file;
     const head = execFileSync('git', ['show', 'HEAD:' + file], {cwd, encoding: 'utf8'});
     checkReleaseDocument(path, head, readFileSync(path, 'utf8'), data);

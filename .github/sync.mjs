@@ -60,7 +60,15 @@ export function prepare(list,fetchAsset=download){
   assert.notEqual(standard.hash,pro.proHash,'The installers must have distinct hashes');
   return {...standard,...pro};
 }
-export function render(input,{std,pro,size,hash,proHash}){
+const chineseSection = '<a name="zh-cn"></a>';
+export function render(input,data){
+  if(!input.includes('<a name="checksum"></a>'))return renderSection(input,data,'');
+  const parts=input.split(chineseSection);
+  assert.equal(parts.length,2,'Expected English and Chinese release sections');
+  return renderSection(parts[0],data,'') + chineseSection + renderSection(parts[1],data,'zh-');
+}
+function renderSection(input,{std,pro,size,hash,proHash},prefix){
+
   let out=input.replace(/(standard-v|ChequePrintPH-Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":")\d+\.\d+\.\d+/g,(_,prefix,index,source)=>{
       // The private Pro checksum uses the same file naming convention as Standard.
       const privateChecksum=prefix==='SHA256.V' && /\/pro-v\d+\.\d+\.\d+\/$/.test(source.slice(0,index));
@@ -70,7 +78,7 @@ export function render(input,{std,pro,size,hash,proHash}){
     .replace(/((?:Standard|Pro|标准版|专业版)[^\n<>]{0,20}(?:<em>|[|] |\x60)V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+(/^(Pro|专业版)/.test(prefix)?pro:std))
     .replace(/\b\d+(?:\.\d+)? KiB/g,size);
   for(const [section,digest] of [['verify',hash],['verify-pro',proHash]]){
-    const anchor=section==='verify'?'checksum':'pro-checksum';
+    const anchor=prefix+(section==='verify'?'checksum':'pro-checksum');
     const marker=out.includes('<a name="'+anchor+'"></a>')?'<a name="'+anchor+'"></a>':'<details open id="'+section+'">';
     const start=out.indexOf(marker);
     assert(start>=0,'Missing digest section '+section);
@@ -87,7 +95,7 @@ export function render(input,{std,pro,size,hash,proHash}){
   assert(out.includes('tag/pro-v'+pro) && out.includes('tag/standard-v'+std));
   assert(out.includes(hash) && out.includes(size));
   const checksumLink='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V'+pro+'.txt';
-  if(input.includes('<a name="pro-checksum"></a>'))assert(out.includes(']('+checksumLink+')'));
+  if(input.includes('<a name="'+prefix+'pro-checksum"></a>'))assert(out.includes(']('+checksumLink+')'));
   assert(out.includes('https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest'), 'Missing stable Pro entry');
   assert(!out.includes('/download/pro-'),'Unexpected direct Pro asset link');
   return out;
@@ -114,7 +122,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
     console.log('Verified Latest:',ensureStandardLatest(releases,data.std,releaseApi));
   }
   const site=process.argv[3];
-  const changes=['README.md','README.zh-CN.md',site+'/index.html',site+'/zh/index.html'].map(path=>{
+  const changes=['README.md',site+'/index.html',site+'/zh/index.html'].map(path=>{
     const before=readFileSync(path,'utf8');
     return [path,before,render(before,data)];
   });

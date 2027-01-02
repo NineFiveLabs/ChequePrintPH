@@ -2,9 +2,16 @@ import assert from 'node:assert/strict';
 
 // Independent allowlist for the published layout. Compare against this run's
 // checked-out HEAD, never a saved template that could erase newer site edits.
-export function checkReleaseDocument(path, before, after, {std, pro, size, hash, proHash}) {
-  const md = ['README.md','README.zh-CN.md'].includes(path);
-  const zh = path === 'site/zh/index.html' || path === 'README.zh-CN.md';
+export function checkReleaseDocument(path,before,after,data) {
+  if(path!=='README.md')return checkSection(path,before,after,data,path==='site/zh/index.html');
+  const marker='<a name="zh-cn"></a>';
+  const prev=before.split(marker), next=after.split(marker);
+  assert.equal(prev.length,2);
+  assert.equal(next.length,2);
+  for(const i of [0,1])checkSection(path,prev[i],next[i],data,i===1);
+}
+function checkSection(path, before, after, {std, pro, size, hash, proHash}, zh) {
+  const md = path === 'README.md';
   const requireField = (ok, message) => assert(ok, path + ': ' + message);
   for (const v of [std, pro]) requireField(/^\d+\.\d+\.\d+$/.test(v), 'Invalid version');
   for (const h of [hash, proHash]) requireField(/^[a-f0-9]{64}$/i.test(h), 'Invalid digest');

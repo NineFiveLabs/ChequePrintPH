@@ -31,14 +31,18 @@ const hash='a'.repeat(64),proHash='b'.repeat(64);
 assert.equal(proDigest({body:'SHA-256: '+proHash.toUpperCase()}),proHash);
 assert.throws(()=>proDigest({body:''}));
 assert.throws(()=>proDigest({body:'SHA-256: '+hash},proHash));
-for(const path of ['README.md','README.zh-CN.md','site/index.html','site/zh/index.html']){
+for(const path of ['README.md','site/index.html','site/zh/index.html']){
   const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
   assert(sample.includes('https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest'));
-  assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
+  assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),path==='README.md'?[hash,proHash,hash,proHash]:[hash,proHash]);
   assert(sample.includes('ChequePrintPH-Pro-Setup-V2.11.8.exe'));
   const link='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V2.11.8.txt';
   if(path.startsWith('README')){
-    assert(sample.includes(']('+link+')'));
+    assert.equal(sample.split(']('+link+')').length,3);
+    const marker='<a name="zh-cn"></a>';
+    const missing=sample.split(marker)[0];
+    assert.throws(()=>render(missing,{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}));
+    assert.throws(()=>render(sample.replace('name="zh-checksum"','name="missing"'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}));
     assert.throws(()=>render(sample+'\n'+'https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.11.8/ChequePrintPH-Pro-Setup-V2.11.8.exe',{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}),/Unexpected direct Pro asset link/);
   }
   assert(!sample.replace(']('+link+')','').includes('/download/pro-'));
