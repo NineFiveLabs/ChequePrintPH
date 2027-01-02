@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ['.github/pro-sha256/**', '.github/sync.mjs', '.github/retain*.mjs', '.github/workflows/sync.yml']
   workflow_dispatch:
+    inputs:
+      standard_draft_tag:
+        description: "Optional draft tag (standard-vX.Y.Z). Check and format notes without publishing"
+        type: string
+        required: false
 permissions:
   contents: write
   pages: write
@@ -16,7 +21,24 @@ concurrency:
   group: sync-chequeprintph
   cancel-in-progress: false
 jobs:
+  draft-layout:
+    if: github.event_name == 'workflow_dispatch' && inputs.standard_draft_tag != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node .github/release-layout.test.mjs
+      - name: Validate and format the selected Standard draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_TAG: ${{ inputs.standard_draft_tag }}
+        run: node .github/release-layout.mjs --draft "$DRAFT_TAG"
   sync:
+    if: github.event_name != 'workflow_dispatch' || inputs.standard_draft_tag == ''
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -46,6 +68,7 @@ jobs:
         run: |
           node .github/latest.test.mjs
           node .github/retain.test.mjs
+          node .github/release-layout.test.mjs
           node .github/retain.mjs stage "$RUNNER_TEMP/releases.json"
           # Screenshots are managed separately from software releases.
           git diff --exit-code HEAD -- screenshots/en.png screenshots/zh-CN.png

@@ -4,6 +4,8 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {canonicalOwner,latest,checkStandard,checkPro,render,ensureStandardLatest,releaseApi} from './sync.mjs';
 
+import {formatRelease,historyWithReleases} from './release-layout.mjs';
+
 const repo='NinefiveLabs/ChequePrintPH';
 const editions=['standard','pro'];
 const files=['README.md','site/index.html','site/zh/index.html'];
@@ -86,9 +88,15 @@ function stage(list,file){
     previous[edition]=[...versions][0];
   }
   const state=select(list,previous);
+  const log='docs/CHANGELOG.md';
+  const history=read(log);
+  const updated=historyWithReleases(history,state.plans);
   for(const plan of state.plans){
     for(const r of [plan.keep,...plan.old])r.sha=ref(r.tag_name);
-    if(plan.edition==='standard')ensureStandardLatest(list,state.data.std,releaseApi);
+    if(plan.edition==='standard'){
+      formatRelease(plan.keep);
+      ensureStandardLatest(list,state.data.std,releaseApi);
+    }
   }
   for(const path of files)writeFileSync(path,render(read(path),state.data));
   if(process.env.GITHUB_ACTIONS==='true'){
@@ -98,22 +106,8 @@ function stage(list,file){
       writeFileSync(name,content);
       execFileSync('git',['add','--',name]);
     }
-    const log='docs/CHANGELOG.md';
-    let history=read(log);
-    const entries=[];
-    for(const {keep} of state.plans){
-      const marker='<!-- release '+keep.tag_name+' -->';
-      if(history.includes(marker))continue;
-      const title=keep.tag_name.startsWith('pro-')?'Pro':'Standard';
-      const body=(keep.body||'').replace(/^Pro SHA-256:.*$/gm,'').trim();
-      if(body)entries.push(marker+'\n## '+title+' V'+keep.v+'\n\n'+body);
-    }
-    if(entries.length){
-      const index=history.indexOf('## ');
-      assert(index>0);
-      const start=history.lastIndexOf('<!-- release ',index);
-      const cut=start<0?index:start;
-      writeFileSync(log,history.slice(0,cut)+entries.join('\n\n')+'\n\n'+history.slice(cut));
+    if(updated!==history){
+      writeFileSync(log,updated);
       execFileSync('git',['add','--',log]);
     }
   }
