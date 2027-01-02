@@ -1,16 +1,15 @@
 <a name="english"></a>
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-menu-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-menu.svg" alt="Language · Click to switch languages" align="absmiddle"></picture></summary>
+
+<p><a href="#english"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-current-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-current.svg" alt="✓ English" align="absmiddle"></picture></a> &nbsp;<a href="#zh-cn"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-choice-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-choice.svg" alt="简体中文" align="absmiddle"></picture></a></p>
+</details>
+
 <h1 align="center">ChequePrintPH</h1>
 
 <p align="center"><b>Free cheque printing software for the Philippines</b></p>
 
-<details>
-<summary><b>🌐 Language / 语言</b></summary>
-
-[English](#english)　·　[简体中文](#zh-cn)
-
-</details>
-
-<p align="center"><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><b>Download Standard</b></a> · <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub">Get Pro</a> · <a href="https://ninefivelabs.github.io/ChequePrintPH/">Website</a><br>
+<p align="center"><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-std.svg" alt="Download Standard" align="absmiddle"></a> · <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub">Get Pro</a> · <a href="https://ninefivelabs.github.io/ChequePrintPH/">Website</a><br>
 <a href="https://ninefivelabs.github.io/ChequePrintPH/#support"><picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/en-intro-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/en-intro-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/en-intro-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/en-intro.svg" alt="Contact us — Before requesting Pro access, we recommend messaging us privately."></picture></a></p>
 
 <p align="center"><a href="#downloads">Downloads</a> · <a href="#features">Compare</a> · <a href="#start">Quick start</a> · <a href="#screens">Screenshots</a> · <a href="#verification">SHA-256</a> · <a href="docs/FAQ.md">FAQ</a></p>
@@ -18,7 +17,7 @@
 Print cheques from any Philippine bank offline. Enter a payee, issue date and peso amount to preview the cheque with the amount in English words. Standard requires no account.
 
 <a name="downloads"></a>
-## Choose your edition
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n1.svg" alt="" align="absmiddle"> Choose your edition
 
 <table>
 <tr>
@@ -35,14 +34,14 @@ Print cheques from any Philippine bank offline. Enter a payee, issue date and pe
 </tr>
 <tr>
 <td valign="top">
-<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><b>Download for Windows</b></a>
+<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/download.svg" alt="" align="absmiddle"> <b>Download for Windows</b></a>
 <p><b>Free to use</b> · 329.5 KiB</p>
 <p>Print offline in English or Simplified Chinese.</p>
 </td>
 <td valign="top">
 <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub"><b>Request Pro access</b></a>
 <p><a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Check%20status">Check status</a></p>
-<p><a href="https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest"><b>Download Pro</b></a><br>Authorized GitHub accounts only.</p>
+<p><a href="https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/download.svg" alt="" align="absmiddle"> <b>Download Pro</b></a><br>Authorized GitHub accounts only.</p>
 </td>
 </tr>
 <tr>
@@ -93,7 +92,7 @@ Installer for authorized accounts only.
 <br>
 
 <a name="features"></a>
-## Features
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n2.svg" alt="" align="absmiddle"> Features
 
 | Features | Standard | Pro |
 |---|:---:|:---:|
@@ -118,24 +117,24 @@ Installer for authorized accounts only.
 | Individual font sizes | — | ✅ |
 | Security prefixes and suffixes | — | ✅ |
 
-## All Philippine banks
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n3.svg" alt="" align="absmiddle"> All Philippine banks
 
 Select your bank and preview the cheque before printing. Check alignment again when you change the cheque format or printer.
 
 <a name="start"></a>
-## Getting Started
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n4.svg" alt="" align="absmiddle"> Getting Started
 
 1. [Choose an edition](#downloads) and get its installer
-2. [SHA-256](#verification)
+2. [Verify the installer hash](#verification)
 3. Install ChequePrintPH
 4. Select your bank, printer and paper size
 5. Test on plain paper
 6. Calibrate and print your cheque
 
-> [!TIP]
+> **Printing tip**  
 > Place the test print over a cheque and hold both up to the light. Check the date, payee and both amounts.
 
-## Cheque printing guides
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n5.svg" alt="" align="absmiddle"> Cheque printing guides
 
 - [How to print a cheque in the Philippines](https://ninefivelabs.github.io/ChequePrintPH/guides/print-cheques/)
 - [Cheque printing alignment guide](https://ninefivelabs.github.io/ChequePrintPH/guides/printer-alignment/)
@@ -146,7 +145,7 @@ Select your bank and preview the cheque before printing. Check alignment again w
 [Website FAQ](https://ninefivelabs.github.io/ChequePrintPH/#faq)
 
 <a name="screens"></a>
-## Screenshots
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n6.svg" alt="" align="absmiddle"> Screenshots
 
 **English**
 
@@ -157,12 +156,12 @@ Select your bank and preview the cheque before printing. Check alignment again w
 ![Simplified Chinese interface](https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/screenshots/zh-CN.png?v=213ada844b9c)
 
 <a name="verification"></a>
-## SHA-256
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n7.svg" alt="" align="absmiddle"> SHA-256
 
 [Standard](#checksum) · [Pro](#pro-checksum)
 
 <a name="installation"></a>
-## Windows Security Notice
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n8.svg" alt="" align="absmiddle"> Windows Security Notice
 
 ### Microsoft Defender SmartScreen
 
@@ -181,10 +180,10 @@ The installer normally runs under your Windows account. Windows may request admi
 
 Select **Yes** only if the prompt is for the installer you verified and you intend to grant permission.
 
-> [!CAUTION]
+> **Caution**  
 > A matching hash confirms file integrity. It cannot guarantee software safety.
 
-## Current Releases
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n9.svg" alt="" align="absmiddle"> Current Releases
 
 | Edition | Version | Release notes |
 |---|:---:|:---:|
@@ -195,7 +194,7 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 
 [All releases](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
-## Private support
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n10.svg" alt="" align="absmiddle"> Private support
 
 Need help with installation, printing or a Pro license?
 
@@ -211,18 +210,17 @@ No sign-in needed. Your conversation stays off public Issues.
 ---
 
 <a name="zh-cn"></a>
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-menu-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-menu.svg" alt="语言 · 点击切换语言" align="absmiddle"></picture></summary>
+
+<p><a href="#english"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-choice-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/en-choice.svg" alt="English" align="absmiddle"></picture></a> &nbsp;<a href="#zh-cn"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-current-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-current.svg" alt="✓ 简体中文" align="absmiddle"></picture></a></p>
+</details>
+
 <h1 align="center">ChequePrintPH</h1>
 
 <p align="center"><b>菲律宾支票打印软件 · Windows 标准版免费使用</b></p>
 
-<details>
-<summary><b>🌐 Language / 语言</b></summary>
-
-[English](#english)　·　[简体中文](#zh-cn)
-
-</details>
-
-<p align="center"><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><b>下载标准版</b></a> · <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub">申请专业版</a> · <a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">官方网站</a><br>
+<p align="center"><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/zh-std.svg" alt="下载标准版" align="absmiddle"></a> · <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub">申请专业版</a> · <a href="https://ninefivelabs.github.io/ChequePrintPH/zh/">官方网站</a><br>
 <a href="https://ninefivelabs.github.io/ChequePrintPH/zh/#support"><picture><source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/zh-intro-mobile-dark.svg"><source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/zh-intro-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/zh-intro-dark.svg"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/i18n/zh-intro.svg" alt="联系客服 — 申请 Pro 权限前，建议先私信联系我们。"></picture></a></p>
 
 <p align="center"><a href="#zh-downloads">下载</a> · <a href="#zh-features">功能对比</a> · <a href="#zh-start">快速开始</a> · <a href="#zh-screens">应用截图</a> · <a href="#zh-verification">SHA-256</a> · <a href="docs/FAQ.md#zh-cn">常见问题</a></p>
@@ -230,7 +228,7 @@ No sign-in needed. Your conversation stays off public Issues.
 标准版无需注册。输入收款人、签发日期和比索金额，即可离线预览支票和自动生成的英文金额。
 
 <a name="zh-downloads"></a>
-## 选择适合你的版本
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n1.svg" alt="" align="absmiddle"> 选择适合你的版本
 
 <table>
 <tr>
@@ -247,14 +245,14 @@ No sign-in needed. Your conversation stays off public Issues.
 </tr>
 <tr>
 <td valign="top">
-<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><b>下载 Windows 标准版</b></a>
+<a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.8.6/ChequePrintPH-Setup-V1.8.6.exe"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/download.svg" alt="" align="absmiddle"> <b>下载 Windows 标准版</b></a>
 <p><b>免费使用</b> · 329.5 KiB</p>
 <p>支持中英文界面和离线打印。</p>
 </td>
 <td valign="top">
 <a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Apply%20with%20GitHub"><b>申请专业版下载权限</b></a>
 <p><a href="https://chequeprintph-access.msft-xyz.workers.dev/#:~:text=Check%20status">查询申请进度</a></p>
-<p><a href="https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest"><b>下载专业版</b></a><br>仅限已授权的 GitHub 账号下载。</p>
+<p><a href="https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest"><img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/download.svg" alt="" align="absmiddle"> <b>下载专业版</b></a><br>仅限已授权的 GitHub 账号下载。</p>
 </td>
 </tr>
 <tr>
@@ -306,7 +304,7 @@ No sign-in needed. Your conversation stays off public Issues.
 <br>
 
 <a name="zh-features"></a>
-## 功能对比
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n2.svg" alt="" align="absmiddle"> 功能对比
 
 | 功能 | 标准版 | 专业版 |
 |---|:---:|:---:|
@@ -331,25 +329,24 @@ No sign-in needed. Your conversation stays off public Issues.
 | 独立字号设置 | — | ✅ |
 | 防篡改前后缀 | — | ✅ |
 
-## 支持全菲银行
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n3.svg" alt="" align="absmiddle"> 支持全菲银行
 
 选择银行后，可在打印前预览支票。更换支票样式或打印机后，请重新核对打印位置。
 
 <a name="zh-start"></a>
-## 快速开始
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n4.svg" alt="" align="absmiddle"> 快速开始
 
 1. [选择版本](#zh-downloads)并获取安装包
-2. [安装包哈希值](#zh-verification)
+2. [核对安装包哈希值](#zh-verification)
 3. 安装软件
 4. 选择银行、打印机和纸张大小
 5. 使用普通纸试打
 6. 校准位置并打印支票
 
-> [!TIP]
-
+> **试打提示**  
 > 将普通纸试打样张叠在支票上，对光检查日期、收款人、数字金额和英文金额是否对齐。
 
-## 支票套打教程
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n5.svg" alt="" align="absmiddle"> 支票套打教程
 
 - [菲律宾支票怎么打印？](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/print-cheques/)
 - [支票打印位置校准指南](https://ninefivelabs.github.io/ChequePrintPH/zh/guides/printer-alignment/)
@@ -360,7 +357,7 @@ No sign-in needed. Your conversation stays off public Issues.
 [官网常见问题](https://ninefivelabs.github.io/ChequePrintPH/zh/#faq)
 
 <a name="zh-screens"></a>
-## 应用截图
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n6.svg" alt="" align="absmiddle"> 应用截图
 
 **英文界面**
 
@@ -371,12 +368,12 @@ No sign-in needed. Your conversation stays off public Issues.
 ![支票套打简体中文界面](https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/screenshots/zh-CN.png?v=213ada844b9c)
 
 <a name="zh-verification"></a>
-## 安装包哈希值
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n7.svg" alt="" align="absmiddle"> 安装包哈希值
 
 [标准版](#zh-checksum) · [专业版](#zh-pro-checksum)
 
 <a name="zh-installation"></a>
-## Windows 安全提示
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n8.svg" alt="" align="absmiddle"> Windows 安全提示
 
 ### 应用安全提醒
 
@@ -395,11 +392,10 @@ Windows 可能显示 **“Windows 已保护你的电脑”** 和“发布者未�
 
 确认弹窗对应刚刚校验的安装程序，且同意授权后，点击 **是** 继续安装。
 
-> [!CAUTION]
-
+> **注意**  
 > 校验一致可确认文件与发布版本相符，但不能单独保证软件安全。
 
-## 当前版本
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n9.svg" alt="" align="absmiddle"> 当前版本
 
 | 版本 | 版本号 | 更新日志 |
 |---|:---:|:---:|
@@ -410,7 +406,7 @@ Windows 可能显示 **“Windows 已保护你的电脑”** 和“发布者未�
 
 [全部版本 →](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
-## 私密咨询
+## <img src="https://raw.githubusercontent.com/NineFiveLabs/ChequePrintPH/main/assets/readme/n10.svg" alt="" align="absmiddle"> 私密咨询
 
 安装、支票打印或 Pro 授权遇到问题？
 
