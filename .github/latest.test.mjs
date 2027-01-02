@@ -25,23 +25,25 @@ for(const initial of [1,2,3]){
 console.log('Latest selection and Pro regression tests passed');
 
 import {readFileSync} from 'node:fs';
+import {checkReleaseDocument} from './release-preservation.mjs';
 import {proDigest,render} from './sync.mjs';
 const hash='a'.repeat(64),proHash='b'.repeat(64);
 assert.equal(proDigest({body:'SHA-256: '+proHash.toUpperCase()}),proHash);
 assert.throws(()=>proDigest({body:''}));
 assert.throws(()=>proDigest({body:'SHA-256: '+hash},proHash));
-for(const path of ['README.md','site/index.html','site/zh/index.html']){
+for(const path of ['README.md','README.zh-CN.md','site/index.html','site/zh/index.html']){
   const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
   assert(sample.includes('https://chequeprintph-access.msft-xyz.workers.dev/pro/releases/latest'));
   assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
   assert(sample.includes('ChequePrintPH-Pro-Setup-V2.11.8.exe'));
   const link='https://raw.githubusercontent.com/NinefiveLabs/ChequePrintPH/main/docs/checksums/Pro-V2.11.8.txt';
-  if(path==='README.md'){
+  if(path.startsWith('README')){
     assert(sample.includes(']('+link+')'));
     assert.throws(()=>render(sample+'\n'+'https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/download/pro-v2.11.8/ChequePrintPH-Pro-Setup-V2.11.8.exe',{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'}),/Unexpected direct Pro asset link/);
   }
   assert(!sample.replace(']('+link+')','').includes('/download/pro-'));
   const original=readFileSync(path,'utf8');
+  checkReleaseDocument(path,original,sample,{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
   const normalize=t=>t.replace(/\b[a-f0-9]{64}\b/gi,'#').replace(/[0-9.]+ KiB/g,'SIZE').replace(/\d+\.\d+\.\d+/g,'VERSION');
   assert.equal(normalize(sample),normalize(original));
   for(const m of original.matchAll(/releases\/tag\/(?:standard|pro)-v(\d+\.\d+\.\d+)/g)){

@@ -66,8 +66,8 @@ export function render(input,{std,pro,size,hash,proHash}){
       const privateChecksum=prefix==='SHA256.V' && /\/pro-v\d+\.\d+\.\d+\/$/.test(source.slice(0,index));
       return prefix+(privateChecksum?pro:std);
     })
-    .replace(/(pro-v|Pro-V|Pro V|ChequePrintPH-Pro-Setup-V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+pro)
-    .replace(/((?:Standard|Pro)[^\n<>]{0,20}(?:<em>|[|] |\x60)V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+(prefix.startsWith('Pro')?pro:std))
+    .replace(/(pro-v|Pro-V|Pro V|专业版 V|ChequePrintPH-Pro-Setup-V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+pro)
+    .replace(/((?:Standard|Pro|标准版|专业版)[^\n<>]{0,20}(?:<em>|[|] |\x60)V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+(/^(Pro|专业版)/.test(prefix)?pro:std))
     .replace(/\b\d+(?:\.\d+)? KiB/g,size);
   for(const [section,digest] of [['verify',hash],['verify-pro',proHash]]){
     const anchor=section==='verify'?'checksum':'pro-checksum';
@@ -114,7 +114,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
     console.log('Verified Latest:',ensureStandardLatest(releases,data.std,releaseApi));
   }
   const site=process.argv[3];
-  const changes=['README.md',site+'/index.html',site+'/zh/index.html'].map(path=>{
+  const changes=['README.md','README.zh-CN.md',site+'/index.html',site+'/zh/index.html'].map(path=>{
     const before=readFileSync(path,'utf8');
     return [path,before,render(before,data)];
   });

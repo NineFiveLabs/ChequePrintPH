@@ -6,7 +6,7 @@ import {canonicalOwner,latest,checkStandard,checkPro,render,ensureStandardLatest
 
 const repo='NinefiveLabs/ChequePrintPH';
 const editions=['standard','pro'];
-const files=['README.md','site/index.html','site/zh/index.html'];
+const files=['README.md','README.zh-CN.md','site/index.html','site/zh/index.html'];
 const read=path=>readFileSync(path,'utf8');
 const parse=path=>JSON.parse(read(path));
 const gh=(...args)=>execFileSync('gh',['api',...args],{encoding:'utf8',maxBuffer:32*1024*1024});
@@ -121,8 +121,10 @@ function stage(list,file){
 }
 function finish(state){
   // Only proceed after Pages and the repository README agree with this run.
-  const remote=api('contents/README.md?ref=main');
-  assert.equal(Buffer.from(remote.content,'base64').toString(),read('README.md'));
+  for(const path of ['README.md','README.zh-CN.md']){
+    const remote=api('contents/'+path+'?ref=main');
+    assert.equal(Buffer.from(remote.content,'base64').toString(),read(path));
+  }
   for(const path of files)assert.equal(render(read(path),state.data),read(path));
   const failures=[...state.blocked];
   for(const plan of state.plans){

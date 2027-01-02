@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 // Independent allowlist for the published layout. Compare against this run's
 // checked-out HEAD, never a saved template that could erase newer site edits.
 export function checkReleaseDocument(path, before, after, {std, pro, size, hash, proHash}) {
-  const md = path === 'README.md';
-  const zh = path === 'site/zh/index.html';
+  const md = ['README.md','README.zh-CN.md'].includes(path);
+  const zh = path === 'site/zh/index.html' || path === 'README.zh-CN.md';
   const requireField = (ok, message) => assert(ok, path + ': ' + message);
   for (const v of [std, pro]) requireField(/^\d+\.\d+\.\d+$/.test(v), 'Invalid version');
   for (const h of [hash, proHash]) requireField(/^[a-f0-9]{64}$/i.test(h), 'Invalid digest');
@@ -13,11 +13,11 @@ export function checkReleaseDocument(path, before, after, {std, pro, size, hash,
   const digests = [hash, proHash];
   let sizes = 0, hashes = 0;
   const expected = before
-    .replace(/(standard-v|ChequePrintPH-Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":"|Standard <em>V|Standard 标准版 \| V)\d+\.\d+\.\d+/g,
+    .replace(/(standard-v|ChequePrintPH-Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":"|Standard <em>V|Standard \| V|标准版 \| V)\d+\.\d+\.\d+/g,
       (_, label) => label + std)
-    .replace(/(pro-v|Pro-V|Pro V|ChequePrintPH-Pro-Setup-V|Pro <em>V|Pro 专业版 \| V)\d+\.\d+\.\d+/g,
+    .replace(/(pro-v|Pro-V|Pro V|ChequePrintPH-Pro-Setup-V|Pro <em>V|Pro \| V|专业版 \| V|专业版 V)\d+\.\d+\.\d+/g,
       (_, label) => label + pro)
-    .replace(/(V\d+\.\d+\.\d+|Free to use|免费使用(?:<\/b>)?)(\s+·\s+)\d+(?:\.\d+)? KiB/g,
+    .replace(/(V\d+\.\d+\.\d+|Free to use(?:<\/b>)?|免费使用(?:<\/b>)?)(\s+·\s+)\d+(?:\.\d+)? KiB/g,
       (_, label, separator) => { sizes++; return label + separator + size; })
     .replace(/(^|<code>)[a-f0-9]{64}(?=$|<\/code>)/gim,
       (_, start) => start + digests[hashes++]);
